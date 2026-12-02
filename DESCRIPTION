@@ -1,8 +1,30 @@
+Package: cornellviz
+Type: Package
+Title: Cornell-Styled and Accessible 'ggplot2' Themes
+Version: 0.0.0.9000
+Authors@R: 
+    person("Chloe", "Tsetsekas", , "cdt57@cornell.edu", role = c("aut", "cre"))
+Description: Provides 'ggplot2' themes, color scales, and palettes based on
+    the published Cornell University web color palette, along with an
+    accessible option designed for color vision deficiency and low vision.
+    Includes helpers for WCAG contrast checking, color vision deficiency
+    previews, and alt text generation. This is an unofficial package and is
+    not affiliated with or endorsed by Cornell University.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0)
 Imports:
-  usethis,
-  reprex,
-  miniUI,
-  devtools,
-  gitcreds,
-  tidyverse,
-  pak
+    ggplot2,
+    scales,
+    colorspace,
+    rlang
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    shiny
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0

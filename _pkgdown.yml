@@ -2,3 +2,17 @@ url: ~
 template:
   bootstrap: 5
 
+reference:
+  - title: Standard Cornell mode
+    contents:
+      - theme_cornell
+      - scale_color_cornell
+      - cornell_palettes
+      - cornell_colors
+  - title: Accessibility tools
+    contents:
+      - contrast_ratio
+      - wcag_level
+      - preview_cvd
+      - generate_alt_text
+      - add_alt_text

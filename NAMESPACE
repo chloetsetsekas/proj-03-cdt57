@@ -3,6 +3,7 @@
 export(contrast_ratio)
 export(cornell_colors)
 export(cornell_palettes)
+export(preview_cvd)
 export(scale_color_cornell)
 export(scale_colour_cornell)
 export(scale_fill_cornell)

@@ -16,6 +16,9 @@
 #'   `"Highway mileage falls as engine size grows."`
 #' @param max_values Plots with at most this many categories or points per
 #'   group have every value listed.
+#' @param subject Optional noun phrase for what the y axis measures, e.g.
+#'   `"registered nurses"`. Defaults to the lowercased y axis label.
+#' @param group_noun Optional plural noun for the groups, e.g. `"states"`.
 #' @return A single character string.
 #' @export
 #' @examples
@@ -26,12 +29,25 @@
 #'
 #' bars <- ggplot(mpg, aes(class)) + geom_bar()
 #' generate_alt_text(bars)
-generate_alt_text <- function(plot, takeaway = NULL, max_values = 12) {
+generate_alt_text <- function(
+  plot,
+  takeaway = NULL,
+  max_values = 12,
+  subject = NULL,
+  group_noun = NULL
+) {
   stopifnot(inherits(plot, "ggplot"))
   b <- ggplot2::ggplot_build(plot)
   labs <- ggplot2::get_labs(plot)
   kind <- alt_chart_kind(plot$layers)
   d <- alt_extract(plot, b, labs)
+
+  d$x_lab <- alt_lower(d$x_lab)
+  d$y_lab <- if (is.null(subject)) alt_lower(d$y_lab) else subject
+  if (!is.null(d$grp)) {
+    d$grp_lab <- alt_lower(d$grp_lab)
+    d$grp_noun <- group_noun
+  }
 
   title <- if (!is.null(labs$title)) {
     paste0(' titled "', labs$title, '"')
@@ -87,7 +103,7 @@ generate_alt_text <- function(plot, takeaway = NULL, max_values = 12) {
   rounded <- if (grepl("scatter|histogram", kind)) {
     ""
   } else {
-    " Values are rounded."
+    " All numbers are approximate."
   }
   extra <- if (!is.null(takeaway)) paste0(" ", takeaway) else ""
 
@@ -312,90 +328,68 @@ alt_series <- function(d, max_values) {
     xs <- d$x[o]
     ys <- d$y[o]
     n <- length(ys)
-    prefix <- if (is.na(gv)) "" else paste0("For ", d$grp_lab, " ", gv, ", ")
-    if (n < 2) {
-      parts <- c(
-        parts,
-        paste0(
-          prefix,
-          d$y_lab,
-          " is ",
-          alt_num(ys),
-          " at ",
-          d$x_lab,
-          " ",
-          alt_num(xs, 6, FALSE),
-          "."
-        )
-      )
-      next
+    pts <- paste0(alt_num(ys), " at ", d$x_lab, " ", alt_num(xs, 6, FALSE))
+    if (n >= 2) {
+      dirs <- c(dirs, alt_direction(ys))
     }
-    dir <- alt_direction(ys)
-    dirs <- c(dirs, dir)
-    s <- paste0(
-      prefix,
-      d$y_lab,
-      " ",
-      dir,
-      " from ",
-      alt_num(ys[1]),
-      " at ",
-      d$x_lab,
-      " ",
-      alt_num(xs[1], 6, FALSE),
-      " to ",
-      alt_num(ys[n]),
-      " at ",
-      d$x_lab,
-      " ",
-      alt_num(xs[n], 6, FALSE),
-      "."
-    )
-    imax <- which.max(ys)
-    if (imax != 1 && imax != n) {
-      s <- paste0(
-        s,
-        " It peaks at ",
-        alt_num(ys[imax]),
-        " at ",
-        d$x_lab,
-        " ",
-        alt_num(xs[imax], 6, FALSE),
-        "."
-      )
-    }
-    if (n <= max_values) {
-      s <- paste0(
-        s,
-        " The values are ",
-        paste0(alt_num(xs, 6, FALSE), ": ", alt_num(ys), collapse = ", "),
-        "."
-      )
+    small <- n <= max_values
+    if (small) {
+      body <- paste0(alt_and(pts), ".")
     } else {
-      imin <- which.min(ys)
-      s <- paste0(
-        s,
-        " The lowest value is ",
-        alt_num(ys[imin]),
-        " at ",
-        d$x_lab,
-        " ",
-        alt_num(xs[imin], 6, FALSE),
+      body <- paste0(
+        "goes from ",
+        pts[1],
+        " to ",
+        pts[n],
+        ", with a high of ",
+        pts[which.max(ys)],
+        " and a low of ",
+        pts[which.min(ys)],
         "."
       )
+    }
+    if (is.na(gv)) {
+      s <- if (small) {
+        paste0("The values for ", d$y_lab, " are ", body)
+      } else {
+        paste0("The value for ", d$y_lab, " ", body)
+      }
+    } else {
+      s <- if (small) paste0(gv, ": ", body) else paste0(gv, " ", body)
     }
     parts <- c(parts, s)
   }
+
   lead <- ""
+  if (!is.null(d$grp) && length(gl) > 1) {
+    xl <- sort(unique(d$x[!is.na(d$x)]))
+    noun <- if (is.null(d$grp_noun)) paste(d$grp_lab, "groups") else d$grp_noun
+    lead <- paste0(
+      "The data cover ",
+      alt_n(length(gl)),
+      " ",
+      noun,
+      " (",
+      alt_and(gl),
+      ") at ",
+      alt_n(length(xl)),
+      " values of ",
+      d$x_lab,
+      " (",
+      alt_and(alt_num(xl, 6, FALSE)),
+      "). "
+    )
+  }
+  trend <- ""
   if (
-    length(gl) > 1 &&
+    length(dirs) > 1 &&
       length(unique(dirs)) == 1 &&
       dirs[1] != "stays roughly flat"
   ) {
-    lead <- paste0(
-      "In every ",
+    trend <- paste0(
+      "In each ",
       d$grp_lab,
-      ", ",
+      ", the value for ",
       d$y_lab,
       " ",
       dirs[1],
@@ -404,7 +398,7 @@ alt_series <- function(d, max_values) {
       " increases. "
     )
   }
-  paste0(lead, paste(vapply(parts, alt_cap, character(1)), collapse = " "))
+  paste0(lead, trend, paste(parts, collapse = " "))
 }
 
 # Continuous x and y: overall relationship, then each group.
@@ -597,4 +591,40 @@ alt_histogram <- function(d) {
     ".",
     tail
   )
+}
+
+alt_and <- function(v) {
+  n <- length(v)
+  if (n <= 1) {
+    return(v)
+  }
+  if (n == 2) {
+    return(paste(v, collapse = " and "))
+  }
+  paste0(paste(v[-n], collapse = ", "), ", and ", v[n])
+}
+
+alt_n <- function(n) {
+  w <- c(
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten"
+  )
+  if (n >= 1 && n <= 10) w[n] else as.character(n)
+}
+
+# Lowercase a label like "Registered nurses", but leave "GDP" alone.
+alt_lower <- function(s) {
+  if (grepl("^[A-Z][^A-Z]*$", s)) {
+    paste0(tolower(substring(s, 1, 1)), substring(s, 2))
+  } else {
+    s
+  }
 }

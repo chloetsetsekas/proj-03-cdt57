@@ -1,0 +1,600 @@
+#' Generate alt text for a ggplot
+#'
+#' Builds a detailed description of a plot from its data: chart type, axes
+#' and their ranges or categories, what each color, fill, shape, or linetype
+#' represents, and the trend or comparison the data shows. Trends are
+#' computed with simple rules (first versus last value, correlation,
+#' highest and lowest values), so review the text before publishing.
+#' Software cannot know what the data means, so add a `takeaway` that
+#' explains the real-world point.
+#'
+#' Only the first non-smooth layer is described, and facets are ignored.
+#' Values are rounded to three significant digits.
+#'
+#' @param plot A ggplot object.
+#' @param takeaway Optional sentence appended to the description, e.g.
+#'   `"Highway mileage falls as engine size grows."`
+#' @param max_values Plots with at most this many categories or points per
+#'   group have every value listed.
+#' @return A single character string.
+#' @export
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(mpg, aes(displ, hwy, color = drv, shape = drv)) +
+#'   geom_point() + labs(title = "Highway mileage by engine size")
+#' generate_alt_text(p)
+#'
+#' bars <- ggplot(mpg, aes(class)) + geom_bar()
+#' generate_alt_text(bars)
+generate_alt_text <- function(plot, takeaway = NULL, max_values = 12) {
+  stopifnot(inherits(plot, "ggplot"))
+  b <- ggplot2::ggplot_build(plot)
+  labs <- ggplot2::get_labs(plot)
+  kind <- alt_chart_kind(plot$layers)
+  d <- alt_extract(plot, b, labs)
+
+  title <- if (!is.null(labs$title)) {
+    paste0(' titled "', labs$title, '"')
+  } else {
+    ""
+  }
+
+  if (grepl("scatter", kind)) {
+    unit <- "points"
+  } else if (grepl("bar", kind)) {
+    unit <- "bars"
+  } else if (kind == "histogram") {
+    unit <- "bins"
+  } else {
+    unit <- "marks"
+  }
+
+  grouping <- ""
+  if (!is.null(d$grp)) {
+    grouping <- paste0(
+      ", with ",
+      d$grp_lab,
+      " shown by ",
+      paste(sub("colour", "color", d$grp_aes), collapse = " and ")
+    )
+  }
+
+  intro <- paste0(
+    "The figure is a ",
+    kind,
+    title,
+    " that displays ",
+    d$y_lab,
+    " by ",
+    d$x_lab,
+    grouping,
+    ", with ",
+    length(d$y),
+    " ",
+    unit,
+    ". "
+  )
+
+  axes <- paste0(
+    "The x axis shows ",
+    alt_describe_axis(b$layout$panel_scales_x[[1]], d$x_lab, max_values),
+    ". The y axis shows ",
+    alt_describe_axis(b$layout$panel_scales_y[[1]], d$y_lab, max_values),
+    "."
+  )
+
+  trend <- alt_trend(kind, d, max_values)
+  rounded <- if (grepl("scatter|histogram", kind)) {
+    ""
+  } else {
+    " Values are rounded."
+  }
+  extra <- if (!is.null(takeaway)) paste0(" ", takeaway) else ""
+
+  trimws(paste0(intro, axes, " ", trend, rounded, extra))
+}
+
+#' Attach alt text to a ggplot
+#'
+#' Stores alt text in the plot with `labs(alt = )`. Recent versions of knitr
+#' and Quarto can use it as the figure's alt text; you can also read it back
+#' with [ggplot2::get_alt_text()].
+#'
+#' @param plot A ggplot object.
+#' @param text Alt text. Defaults to `generate_alt_text(plot)`.
+#' @return The plot, with alt text attached.
+#' @export
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
+#' p <- add_alt_text(p, "Highway mileage falls as engine size grows.")
+#' ggplot2::get_alt_text(p)
+add_alt_text <- function(plot, text = generate_alt_text(plot)) {
+  stopifnot(inherits(plot, "ggplot"), is.character(text), length(text) == 1)
+  plot + ggplot2::labs(alt = text)
+}
+
+# ---- internal helpers ------------------------------------------------------
+
+alt_chart_kind <- function(layers) {
+  kinds <- vapply(
+    layers,
+    function(l) {
+      geom <- class(l$geom)[1]
+      if (geom == "GeomBar" && inherits(l$stat, "StatBin")) {
+        return("histogram")
+      }
+      switch(
+        geom,
+        GeomPoint = "scatter plot",
+        GeomJitter = "scatter plot",
+        GeomBar = "bar chart",
+        GeomCol = "bar chart",
+        GeomLine = "line chart",
+        GeomPath = "line chart",
+        GeomBoxplot = "box plot",
+        GeomViolin = "violin plot",
+        GeomTile = "heat map",
+        GeomArea = "area chart",
+        GeomSmooth = "trend line",
+        "chart"
+      )
+    },
+    character(1)
+  )
+  main <- kinds[kinds != "trend line"]
+  main <- if (length(main)) main[1] else kinds[1]
+  if ("trend line" %in% kinds && main != "trend line") {
+    paste(main, "with a trend line")
+  } else {
+    main
+  }
+}
+
+# Pull the plotted values out of the built plot as plain vectors.
+alt_extract <- function(plot, b, labs) {
+  is_smooth <- vapply(
+    plot$layers,
+    function(l) inherits(l$geom, "GeomSmooth"),
+    logical(1)
+  )
+  idx <- if (all(is_smooth)) 1 else which(!is_smooth)[1]
+  ld <- b$data[[idx]]
+  geom <- class(plot$layers[[idx]]$geom)[1]
+
+  xs <- b$layout$panel_scales_x[[1]]
+  x_discrete <- xs$is_discrete()
+  if (x_discrete) {
+    lv <- xs$get_limits()
+    x_chr <- lv[round(as.numeric(ld$x))]
+    numeric_levels <- !anyNA(suppressWarnings(as.numeric(lv)))
+    x <- if (numeric_levels) {
+      suppressWarnings(as.numeric(x_chr))
+    } else {
+      rep(NA_real_, length(x_chr))
+    }
+  } else {
+    numeric_levels <- FALSE
+    x <- as.numeric(ld$x)
+    x_chr <- alt_num(x, 6, FALSE)
+  }
+
+  y <- if (geom == "GeomBoxplot") {
+    ld$middle
+  } else if (
+    geom %in%
+      c("GeomBar", "GeomCol", "GeomArea") &&
+      all(c("ymin", "ymax") %in% names(ld))
+  ) {
+    ld$ymax - ld$ymin
+  } else {
+    ld$y
+  }
+
+  grp <- NULL
+  grp_lab <- NULL
+  grp_aes <- character(0)
+  for (aes in c("colour", "fill", "shape", "linetype")) {
+    sc <- tryCatch(b$plot$scales$get_scales(aes), error = function(e) NULL)
+    if (
+      is.null(sc) ||
+        !sc$is_discrete() ||
+        is.null(labs[[aes]]) ||
+        !(aes %in% names(ld))
+    ) {
+      next
+    }
+    if (is.null(grp)) {
+      lv <- sc$get_limits()
+      mapped <- toupper(as.character(sc$map(lv)))
+      g <- lv[match(toupper(as.character(ld[[aes]])), mapped)]
+      if (all(is.na(g))) {
+        next
+      }
+      grp <- g
+      grp_lab <- labs[[aes]]
+      grp_aes <- aes
+    } else if (identical(labs[[aes]], grp_lab)) {
+      grp_aes <- c(grp_aes, aes)
+    }
+  }
+
+  list(
+    x = x,
+    x_chr = x_chr,
+    x_discrete = x_discrete,
+    x_ordered = !x_discrete || numeric_levels,
+    y = y,
+    grp = grp,
+    grp_lab = grp_lab,
+    grp_aes = grp_aes,
+    x_lab = if (is.null(labs$x)) "the horizontal variable" else labs$x,
+    y_lab = if (is.null(labs$y)) "the vertical variable" else labs$y
+  )
+}
+
+alt_num <- function(v, digits = 3, big = TRUE) {
+  vapply(
+    v,
+    function(z) {
+      if (is.na(z)) {
+        return("NA")
+      }
+      format(
+        signif(z, digits),
+        big.mark = if (big) "," else "",
+        scientific = FALSE,
+        trim = TRUE
+      )
+    },
+    character(1),
+    USE.NAMES = FALSE
+  )
+}
+
+alt_cap <- function(s) paste0(toupper(substring(s, 1, 1)), substring(s, 2))
+
+alt_describe_axis <- function(scale, label, max_levels = 12) {
+  if (is.null(scale)) {
+    return(label)
+  }
+  if (scale$is_discrete()) {
+    lv <- scale$get_limits()
+    shown <- utils::head(lv, max_levels)
+    extra <- if (length(lv) > max_levels) {
+      paste0(", and ", length(lv) - max_levels, " more")
+    } else {
+      ""
+    }
+    paste0(label, " (categories: ", paste(shown, collapse = ", "), extra, ")")
+  } else {
+    r <- alt_num(scale$range$range, 4, FALSE)
+    paste0(label, " (", r[1], " to ", r[2], ")")
+  }
+}
+
+alt_direction <- function(ys) {
+  ch <- ys[length(ys)] - ys[1]
+  sc <- max(abs(ys), na.rm = TRUE)
+  if (!is.finite(sc) || sc == 0 || abs(ch) <= 0.05 * sc) {
+    "stays roughly flat"
+  } else if (ch > 0) {
+    "increases"
+  } else {
+    "decreases"
+  }
+}
+
+alt_trend <- function(kind, d, max_values) {
+  if (grepl("box plot", kind)) {
+    return(alt_categories(d, max_values, TRUE))
+  }
+  if (kind == "histogram") {
+    return(alt_histogram(d))
+  }
+  if (grepl("scatter", kind) && !d$x_discrete) {
+    return(alt_scatter(d))
+  }
+  if (d$x_ordered && grepl("line|area|bar", kind)) {
+    return(alt_series(d, max_values))
+  }
+  alt_categories(d, max_values)
+}
+
+# Ordered x (a line, or bars over years): describe each group's trajectory.
+alt_series <- function(d, max_values) {
+  gl <- if (is.null(d$grp)) NA_character_ else unique(d$grp)
+  dirs <- character(0)
+  parts <- character(0)
+  for (gv in gl) {
+    idx <- if (is.na(gv)) seq_along(d$y) else which(d$grp == gv)
+    o <- idx[order(d$x[idx])]
+    xs <- d$x[o]
+    ys <- d$y[o]
+    n <- length(ys)
+    prefix <- if (is.na(gv)) "" else paste0("For ", d$grp_lab, " ", gv, ", ")
+    if (n < 2) {
+      parts <- c(
+        parts,
+        paste0(
+          prefix,
+          d$y_lab,
+          " is ",
+          alt_num(ys),
+          " at ",
+          d$x_lab,
+          " ",
+          alt_num(xs, 6, FALSE),
+          "."
+        )
+      )
+      next
+    }
+    dir <- alt_direction(ys)
+    dirs <- c(dirs, dir)
+    s <- paste0(
+      prefix,
+      d$y_lab,
+      " ",
+      dir,
+      " from ",
+      alt_num(ys[1]),
+      " at ",
+      d$x_lab,
+      " ",
+      alt_num(xs[1], 6, FALSE),
+      " to ",
+      alt_num(ys[n]),
+      " at ",
+      d$x_lab,
+      " ",
+      alt_num(xs[n], 6, FALSE),
+      "."
+    )
+    imax <- which.max(ys)
+    if (imax != 1 && imax != n) {
+      s <- paste0(
+        s,
+        " It peaks at ",
+        alt_num(ys[imax]),
+        " at ",
+        d$x_lab,
+        " ",
+        alt_num(xs[imax], 6, FALSE),
+        "."
+      )
+    }
+    if (n <= max_values) {
+      s <- paste0(
+        s,
+        " The values are ",
+        paste0(alt_num(xs, 6, FALSE), ": ", alt_num(ys), collapse = ", "),
+        "."
+      )
+    } else {
+      imin <- which.min(ys)
+      s <- paste0(
+        s,
+        " The lowest value is ",
+        alt_num(ys[imin]),
+        " at ",
+        d$x_lab,
+        " ",
+        alt_num(xs[imin], 6, FALSE),
+        "."
+      )
+    }
+    parts <- c(parts, s)
+  }
+  lead <- ""
+  if (
+    length(gl) > 1 &&
+      length(unique(dirs)) == 1 &&
+      dirs[1] != "stays roughly flat"
+  ) {
+    lead <- paste0(
+      "In every ",
+      d$grp_lab,
+      ", ",
+      d$y_lab,
+      " ",
+      dirs[1],
+      " as ",
+      d$x_lab,
+      " increases. "
+    )
+  }
+  paste0(lead, paste(vapply(parts, alt_cap, character(1)), collapse = " "))
+}
+
+# Continuous x and y: overall relationship, then each group.
+alt_scatter <- function(d) {
+  ok <- stats::complete.cases(d$x, d$y)
+  x <- d$x[ok]
+  y <- d$y[ok]
+  if (length(x) < 3 || stats::sd(x) == 0 || stats::sd(y) == 0) {
+    return("")
+  }
+  r <- stats::cor(x, y)
+  slope <- unname(stats::coef(stats::lm(y ~ x))[2])
+  strength <- as.character(cut(
+    abs(r),
+    c(0, 0.2, 0.4, 0.7, 1),
+    c("no clear", "a weak", "a moderate", "a strong"),
+    include.lowest = TRUE
+  ))
+  if (strength == "no clear") {
+    out <- paste0(
+      "There is no clear linear relationship between ",
+      d$x_lab,
+      " and ",
+      d$y_lab,
+      " (correlation r = ",
+      round(r, 2),
+      ")."
+    )
+  } else {
+    out <- paste0(
+      "Overall, ",
+      d$y_lab,
+      " tends to ",
+      if (r > 0) "increase" else "decrease",
+      " as ",
+      d$x_lab,
+      " increases, ",
+      strength,
+      " ",
+      if (r > 0) "positive" else "negative",
+      " relationship (correlation r = ",
+      round(r, 2),
+      "). ",
+      "For each 1-unit increase in ",
+      d$x_lab,
+      ", ",
+      d$y_lab,
+      if (slope > 0) " increases" else " decreases",
+      " by about ",
+      alt_num(abs(slope)),
+      " on average."
+    )
+  }
+  if (!is.null(d$grp)) {
+    gp <- vapply(
+      unique(d$grp),
+      function(gv) {
+        i <- which(d$grp == gv & ok)
+        if (length(i) < 3 || stats::sd(d$x[i]) == 0 || stats::sd(d$y[i]) == 0) {
+          return(paste0(gv, " (", length(i), " points)"))
+        }
+        paste0(
+          gv,
+          " (",
+          length(i),
+          " points, r = ",
+          round(stats::cor(d$x[i], d$y[i]), 2),
+          ", mean ",
+          d$y_lab,
+          " ",
+          alt_num(mean(d$y[i])),
+          ")"
+        )
+      },
+      character(1)
+    )
+    out <- paste0(out, " By ", d$grp_lab, ": ", paste(gp, collapse = "; "), ".")
+  }
+  out
+}
+
+# Unordered categories: list values, then highest and lowest.
+alt_categories <- function(d, max_values, median = FALSE) {
+  df <- data.frame(
+    x = d$x_chr,
+    y = d$y,
+    g = if (is.null(d$grp)) "" else d$grp,
+    stringsAsFactors = FALSE
+  )
+  df <- df[stats::complete.cases(df), , drop = FALSE]
+  if (!nrow(df)) {
+    return("")
+  }
+  lv <- unique(df$x)
+  avg <- anyDuplicated(df[c("x", "g")]) > 0
+  if (avg) {
+    df <- stats::aggregate(y ~ x + g, df, mean)
+  }
+  what <- paste0(
+    if (median) {
+      "median "
+    } else if (avg) {
+      "average "
+    } else {
+      ""
+    },
+    d$y_lab
+  )
+
+  parts <- character(0)
+  for (gv in unique(df$g)) {
+    s <- df[df$g == gv, , drop = FALSE]
+    s <- s[order(match(s$x, lv)), , drop = FALSE]
+    if (nrow(s) > max_values) {
+      next
+    }
+    prefix <- if (nzchar(gv)) {
+      paste0("For ", d$grp_lab, " ", gv, ", the ")
+    } else {
+      "The "
+    }
+    parts <- c(
+      parts,
+      paste0(
+        prefix,
+        what,
+        " by ",
+        d$x_lab,
+        " is ",
+        paste0(s$x, " (", alt_num(s$y), ")", collapse = ", "),
+        "."
+      )
+    )
+  }
+  i <- which.max(df$y)
+  j <- which.min(df$y)
+  note <- function(k) {
+    if (nzchar(df$g[k])) paste0(" for ", d$grp_lab, " ", df$g[k]) else ""
+  }
+  parts <- c(
+    parts,
+    paste0(
+      "The highest ",
+      what,
+      " is ",
+      df$x[i],
+      note(i),
+      " (",
+      alt_num(df$y[i]),
+      "), and the lowest is ",
+      df$x[j],
+      note(j),
+      " (",
+      alt_num(df$y[j]),
+      ")."
+    )
+  )
+  paste(parts, collapse = " ")
+}
+
+alt_histogram <- function(d) {
+  ok <- stats::complete.cases(d$x, d$y)
+  x <- d$x[ok]
+  y <- d$y[ok]
+  if (!length(x) || sum(y) == 0) {
+    return("")
+  }
+  i <- which.max(y)
+  mean_x <- sum(x * y) / sum(y)
+  med_x <- x[which(cumsum(y) >= sum(y) / 2)[1]]
+  span <- diff(range(x))
+  tail <- if (span > 0 && mean_x > med_x + 0.1 * span) {
+    " The distribution has a longer tail toward higher values."
+  } else if (span > 0 && mean_x < med_x - 0.1 * span) {
+    " The distribution has a longer tail toward lower values."
+  } else {
+    ""
+  }
+  paste0(
+    "Values are most common near ",
+    d$x_lab,
+    " ",
+    alt_num(x[i], 4, FALSE),
+    " (",
+    alt_num(y[i], 4),
+    " observations in that bin). The bins span ",
+    alt_num(min(x), 4, FALSE),
+    " to ",
+    alt_num(max(x), 4, FALSE),
+    ".",
+    tail
+  )
+}

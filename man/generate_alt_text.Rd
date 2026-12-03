@@ -4,7 +4,13 @@
 \alias{generate_alt_text}
 \title{Generate alt text for a ggplot}
 \usage{
-generate_alt_text(plot, takeaway = NULL, max_values = 12)
+generate_alt_text(
+  plot,
+  takeaway = NULL,
+  max_values = 12,
+  subject = NULL,
+  group_noun = NULL
+)
 }
 \arguments{
 \item{plot}{A ggplot object.}
@@ -14,6 +20,11 @@ generate_alt_text(plot, takeaway = NULL, max_values = 12)
 
 \item{max_values}{Plots with at most this many categories or points per
 group have every value listed.}
+
+\item{subject}{Optional noun phrase for what the y axis measures, e.g.
+\code{"registered nurses"}. Defaults to the lowercased y axis label.}
+
+\item{group_noun}{Optional plural noun for the groups, e.g. \code{"states"}.}
 }
 \value{
 A single character string.

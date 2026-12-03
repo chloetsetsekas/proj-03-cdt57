@@ -2,4 +2,10 @@
 
 export(contrast_ratio)
 export(cornell_colors)
+export(cornell_palettes)
+export(scale_color_cornell)
+export(scale_colour_cornell)
+export(scale_fill_cornell)
+export(theme_cornell)
+export(theme_cornell_accessible)
 export(wcag_level)

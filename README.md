@@ -2,58 +2,55 @@
 
 > **Unofficial.** This package is not affiliated with or endorsed by Cornell University.
 
-cornellviz provides ggplot2 themes, color scales, and palettes based on Cornell's published web color palette. It also includes an accessible variant for color vision deficiency and low vision, plus tools for checking and describing your charts.
+**Cornell-styled ggplot2 charts, plus an accessible version for readers with color blindness or low vision.**
 
-## Installation
+<p><a href="#" class="btn btn-primary btn-lg">Try it out</a> &nbsp; Compare the versions and see generated alternative text in a Shiny app.</p>
+
+## Before and after
+
+The same chart in ggplot2's default style, standard Cornell, and accessible Cornell.
+
+**Default ggplot2**
+
+<img src="man/figures/staff-default.png" alt="Line chart of instructional staff by employment type in the default ggplot2 style, with a gray background and default colors. Part-time staff rise from 24 percent in 1975 to about 42 percent in 2014, then fall to about 35 percent. Full-time tenured staff fall from 29 percent to about 15 percent." width="100%">
+
+**Standard Cornell**
+
+<img src="man/figures/staff-standard.png" alt="The same line chart in the standard Cornell style, with a white background, light gray gridlines, a carnelian title, and a palette that leads with carnelian red." width="100%">
+
+**Accessible Cornell**
+
+<img src="man/figures/staff-accessible.png" alt="The same line chart in the accessible Cornell style, with larger text, thicker lines, a high-contrast palette, and a different point shape for each employment type." width="100%">
+
+## Who it's for
+
+cornellviz is for anyone at Cornell who makes charts: students writing reports, staff building dashboards, and researchers preparing figures. You don't need to know the color or accessibility rules. Pick a version and add one line to your ggplot2 code.
+
+## Install and use
 
 ```r
 # install.packages("remotes")
 remotes::install_github("info3312-fa26/proj-03-cdt57")
 ```
 
-## Standard Cornell mode
-
 ```r
 library(cornellviz)
 library(ggplot2)
 
-ggplot(mpg, aes(class)) +
-  geom_bar() +
-  labs(title = "Vehicles by class") +
-  theme_cornell()
-```
-
-Built on `theme_minimal()`, with a white background and light gray gridlines. With no color mapped, geoms default to carnelian.
-
-## Accessible mode
-
-```r
-ggplot(mpg, aes(displ, hwy, color = drv, shape = drv)) +
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+  geom_line() +
   geom_point() +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 ```
 
-Same layout as standard mode, with larger text, thicker lines, and larger points. The accessible palette (navy, orange, blue, carnelian) clears 3:1 contrast on white and stays separable in grayscale. Always map a second aesthetic such as shape, so color is never the only signal.
+Swap in `scale_color_cornell("brand")` and `theme_cornell()` for the standard version.
 
-## Accessibility tools
+## How to cite
 
-| Function | What it does |
-|---|---|
-| `contrast_ratio()`, `wcag_level()` | Check WCAG contrast between colors |
-| `preview_cvd()` | Preview a plot under simulated color vision deficiency |
-| `generate_alt_text()` | Describe a plot's structure and trend as alt text |
-| `add_alt_text()` | Attach alt text to a plot |
-
-## Why two modes?
-
-Cornell's own palette labels some accent colors "graphic elements only." Several of these fall below 3:1 contrast on white, and carnelian and blue collapse to nearly the same gray in grayscale. The accessible mode swaps in colors that pass and adds redundancy through shapes and larger sizing.
-
-## Links
-
-- Documentation site: *add link once published*
-- Shiny app: *add link once published*
+Tsetsekas, C. (2026). *cornellviz: Cornell-styled and accessible ggplot2 themes* (R package version 0.0.0.9000). https://github.com/info3312-fa26/proj-03-cdt57
 
 ## License
 
-MIT
+MIT. See the [license file](LICENSE.md).

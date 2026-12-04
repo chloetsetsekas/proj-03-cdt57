@@ -42,7 +42,7 @@ theme_cornell_accessible <- function(base_size = 16, base_family = "") {
     base_family = base_family,
     line_size = 1.1,
     geom_linewidth = 1,
-    geom_pointsize = 3
+    geom_pointsize = 2.2
   )
 }
 

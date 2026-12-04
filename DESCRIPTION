@@ -30,3 +30,6 @@ Suggests:
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.2
+LazyData: true
+URL: https://github.com/info3312-fa26/proj-03-cdt57
+BugReports: https://github.com/info3312-fa26/proj-03-cdt57/issues

@@ -1,6 +1,36 @@
 url: ~
+
 template:
   bootstrap: 5
+  bslib:
+    primary: "#B31B1B"
+    fg: "#222222"
+    bg: "#FFFFFF"
+
+navbar:
+  bg: primary
+  type: dark
+  structure:
+    left: [home, reference, shiny]
+    right: [search, github]
+  components:
+    home:
+      text: Home
+      href: index.html
+    shiny:
+      text: Try the Shiny app
+      href: "#"
+    github:
+      icon: fa-github
+      href: https://github.com/info3312-fa26/proj-03-cdt57
+      aria-label: GitHub repository
+
+footer:
+  structure:
+    left: [unofficial, developed_by]
+    right: built_with
+  components:
+    unofficial: "Unofficial: not affiliated with or endorsed by Cornell University."
 
 reference:
   - title: Standard Cornell mode
@@ -16,3 +46,6 @@ reference:
       - preview_cvd
       - generate_alt_text
       - add_alt_text
+  - title: Data
+    contents:
+      - instructional_staff

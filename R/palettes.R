@@ -3,7 +3,7 @@
 #' `"brand"` uses the published Cornell web colors freely, including some
 #' that Cornell labels graphic-only. `"accessible"` uses only colors with at
 #' least 3:1 contrast against white, ordered so they stay distinguishable
-#' under red-green color vision deficiency and in grayscale. It has four
+#' under red-green color vision deficiency and in grayscale. It has five
 #' colors; pair it with shape or linetype redundancy.
 #'
 #' @param name `"brand"` or `"accessible"`.
@@ -27,7 +27,8 @@ cornell_palettes <- function(name = c("brand", "accessible")) {
       navy = "#073949",
       orange = "#D47500",
       blue = "#006699",
-      carnelian = "#B31B1B"
+      carnelian = "#B31B1B",
+      gray = "#6E6E6E"
     )
   )
 }

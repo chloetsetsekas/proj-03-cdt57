@@ -8,3 +8,7 @@ test_that("palettes are valid hex colors", {
     expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", cornell_palettes(nm))))
   }
 })
+
+test_that("accessible palette has five colors", {
+  expect_length(cornell_palettes("accessible"), 5)
+})

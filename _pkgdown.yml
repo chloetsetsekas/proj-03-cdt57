@@ -19,7 +19,7 @@ navbar:
       href: index.html
     shiny:
       text: Try the Shiny app
-      href: "#"
+      href: "https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud"
     github:
       icon: fa-github
       href: https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57

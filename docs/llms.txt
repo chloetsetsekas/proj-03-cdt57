@@ -6,8 +6,10 @@
 **Cornell-styled ggplot2 charts, plus an accessible version for readers
 with color blindness or low vision.**
 
-[Try it out](#)   Compare the versions and see generated alternative
-text in a Shiny app.
+[Try it
+out](https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud)
+  Compare the versions and see generated alternative text in a Shiny
+app.
 
 ## Before and after
 
@@ -46,7 +48,7 @@ and add one line to your ggplot2 code.
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("info3312-fa26/proj-03-cdt57")
+remotes::install_github("chloetsetsekas/proj-03-cdt57")
 ```
 
 ``` r

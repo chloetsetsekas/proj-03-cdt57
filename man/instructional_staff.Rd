@@ -13,7 +13,7 @@ A data frame with one row per employment type and year:
 }
 }
 \source{
-Source citation to be added.
+American Association of University Professors (2013). Trends in Instructional Staff Employment Status, 1975-2011. AAUP Research Office, Washington, DC. Underlying data: US Department of Education, NCES, IPEDS Fall Staff Survey. Years after 2011 are from the extended HW6 dataset (INFO 3312).
 }
 \usage{
 instructional_staff

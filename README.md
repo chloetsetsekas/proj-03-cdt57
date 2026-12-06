@@ -4,7 +4,7 @@
 
 **Cornell-styled ggplot2 charts, plus an accessible version for readers with color blindness or low vision.**
 
-<p><a href="#" class="btn btn-primary btn-lg">Try it out</a> &nbsp; Compare the versions and see generated alternative text in a Shiny app.</p>
+<p><a href="https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud" class="btn btn-primary btn-lg">Try it out</a> &nbsp; Compare the versions and see generated alternative text in a Shiny app.</p>
 
 ## Before and after
 
@@ -30,7 +30,7 @@ cornellviz is for anyone at Cornell who makes charts: students writing reports, 
 
 ```r
 # install.packages("remotes")
-remotes::install_github("info3312-fa26/proj-03-cdt57")
+remotes::install_github("chloetsetsekas/proj-03-cdt57")
 ```
 
 ```r

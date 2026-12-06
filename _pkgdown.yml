@@ -11,7 +11,7 @@ navbar:
   bg: primary
   type: dark
   structure:
-    left: [home, reference, shiny]
+    left: [home, reference, articles, shiny]
     right: [search, github]
   components:
     home:
@@ -49,3 +49,12 @@ reference:
   - title: Data
     contents:
       - instructional_staff
+
+articles:
+  - title: Articles
+    navbar: ~
+    contents:
+      - getting-started
+      - accessibility-choices
+      - alt-text
+      - worked-example

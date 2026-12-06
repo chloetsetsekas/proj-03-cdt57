@@ -6,7 +6,11 @@
 #' @return Numeric vector of contrast ratios (1 to 21).
 #' @export
 #' @examples
-#' contrast_ratio("#B31B1B")
+#'
+#' # Contrast against white for the colors used to plot the five employment types
+#' pal <- cornell_palettes("accessible")
+#' data.frame(color = names(pal), hex = unname(pal),
+#'            ratio = round(contrast_ratio(pal), 2))
 contrast_ratio <- function(fg, bg = "#FFFFFF") {
   l_fg <- relative_luminance(fg)
   l_bg <- relative_luminance(bg)
@@ -26,7 +30,12 @@ relative_luminance <- function(hex) {
 #'   (at least 3:1), or `"all text"` (at least 4.5:1).
 #' @export
 #' @examples
-#' wcag_level(c(2.2, 3.3, 6.8))
+#'
+#' # Which brand-palette colors are safe for chart marks on a white background?
+#' pal <- cornell_palettes("brand")
+#' ratio <- contrast_ratio(pal)
+#' data.frame(color = names(pal), ratio = round(ratio, 2),
+#'            level = wcag_level(ratio))
 wcag_level <- function(ratio) {
   ifelse(ratio >= 4.5, "all text",
          ifelse(ratio >= 3, "graphics/large text", "fails"))

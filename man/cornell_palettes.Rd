@@ -20,5 +20,13 @@ under red-green color vision deficiency and in grayscale. It has five
 colors; pair it with shape or linetype redundancy.
 }
 \examples{
+
 cornell_palettes("accessible")
+cornell_palettes("brand")
+
+# Use a palette directly with a manual scale
+library(ggplot2)
+ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
+  geom_line() +
+  scale_color_manual(values = unname(cornell_palettes("accessible")))
 }

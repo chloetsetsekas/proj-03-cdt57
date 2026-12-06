@@ -43,11 +43,28 @@ Only the first non-smooth layer is described, and facets are ignored.
 Values are rounded to three significant digits.
 }
 \examples{
+
 library(ggplot2)
-p <- ggplot(mpg, aes(displ, hwy, color = drv, shape = drv)) +
-  geom_point() + labs(title = "Highway mileage by engine size")
+
+# A line chart: the trend and values for each employment type
+p <- ggplot(instructional_staff,
+            aes(year, percent, color = faculty_type, shape = faculty_type)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Instructional staff by employment type",
+       x = "Year", y = "Percent of staff",
+       color = "Employment type", shape = "Employment type")
 generate_alt_text(p)
 
-bars <- ggplot(mpg, aes(class)) + geom_bar()
+# Supply your own wording for the subject and groups, and add a takeaway
+generate_alt_text(p, subject = "percent of instructional staff",
+                  group_noun = "employment types",
+                  takeaway = "Part-time staff grew while tenured staff shrank.")
+
+# A bar chart for a single year
+staff_2020 <- subset(instructional_staff, year == 2020)
+bars <- ggplot(staff_2020, aes(faculty_type, percent)) +
+  geom_col() +
+  labs(x = "Employment type", y = "Percent of staff")
 generate_alt_text(bars)
 }

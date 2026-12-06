@@ -18,5 +18,9 @@ Numeric vector of contrast ratios (1 to 21).
 WCAG contrast ratio between colors
 }
 \examples{
-contrast_ratio("#B31B1B")
+
+# Contrast against white for the colors used to plot the five employment types
+pal <- cornell_palettes("accessible")
+data.frame(color = names(pal), hex = unname(pal),
+           ratio = round(contrast_ratio(pal), 2))
 }

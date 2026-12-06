@@ -10,10 +10,28 @@
 #' @return Invisibly, the transformed image array.
 #' @export
 #' @examples
+#'
 #' library(ggplot2)
-#' p <- ggplot(mpg, aes(displ, hwy, color = drv)) +
-#'   geom_point() + scale_color_cornell("brand")
+#'
+#' # Standard Cornell: do the lines stay distinct under deuteranopia and in grayscale?
+#' p <- ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
+#'   geom_line() +
+#'   labs(x = "Year", y = "Percent of staff", color = "Employment type") +
+#'   scale_color_cornell("brand") +
+#'   theme_cornell()
 #' preview_cvd(p, "deutan")
+#' preview_cvd(p, "gray")
+#'
+#' # Accessible Cornell: shapes keep the groups apart even in grayscale
+#' p_acc <- ggplot(instructional_staff,
+#'                 aes(year, percent, color = faculty_type, shape = faculty_type)) +
+#'   geom_line() +
+#'   geom_point() +
+#'   labs(x = "Year", y = "Percent of staff",
+#'        color = "Employment type", shape = "Employment type") +
+#'   scale_color_cornell("accessible") +
+#'   theme_cornell_accessible()
+#' preview_cvd(p_acc, "gray")
 preview_cvd <- function(
   plot,
   type = c("deutan", "protan", "tritan", "gray"),

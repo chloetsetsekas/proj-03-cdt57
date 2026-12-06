@@ -20,8 +20,18 @@ and Quarto can use it as the figure's alt text; you can also read it back
 with \code{\link[ggplot2:get_alt_text]{ggplot2::get_alt_text()}}.
 }
 \examples{
+
 library(ggplot2)
-p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
-p <- add_alt_text(p, "Highway mileage falls as engine size grows.")
-ggplot2::get_alt_text(p)
+staff_2020 <- subset(instructional_staff, year == 2020)
+p <- ggplot(staff_2020, aes(faculty_type, percent)) +
+  geom_col() +
+  labs(x = "Employment type", y = "Percent of staff")
+
+# Attach generated alt text
+p1 <- add_alt_text(p)
+ggplot2::get_alt_text(p1)
+
+# Or write your own
+p2 <- add_alt_text(p, "Bar chart of the percent of instructional staff in each employment type in 2020.")
+ggplot2::get_alt_text(p2)
 }

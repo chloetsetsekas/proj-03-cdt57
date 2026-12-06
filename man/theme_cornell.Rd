@@ -10,33 +10,71 @@ theme_cornell(base_size = 12, base_family = "")
 theme_cornell_accessible(base_size = 16, base_family = "")
 }
 \arguments{
-\item{base_size}{Base font size in points.}
+\item{base_size}{Base font size in points. Defaults to 12 for
+\code{theme_cornell()} and 16 for \code{theme_cornell_accessible()}.}
 
-\item{base_family}{Font family. The default uses the device default font.}
+\item{base_family}{Font family. The default uses the graphics device font.
+Cornell brand fonts are licensed and are not bundled.}
 }
 \value{
-A ggplot2 theme.
+A ggplot2 theme object.
 }
 \description{
-Both themes are built on \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}: white background,
-light gray major gridlines, no minor gridlines, dark gray text, and a
-bold carnelian title. Geoms with no mapped color (a one-series bar chart,
-histogram, scatter plot, or line) default to carnelian.
+Two complete ggplot2 themes with the same layout. \code{theme_cornell()} is the
+standard Cornell look. \code{theme_cornell_accessible()} is the same look made
+easier to read for people with low vision or color blindness.
 }
 \details{
-\code{theme_cornell_accessible()} differs only in scale: larger text, thicker
-lines, and larger points. Pair it with
-\code{scale_color_cornell("accessible")}, and map a second aesthetic (shape or
-linetype) so color is never the only signal.
+Both themes are built on \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}: a white background,
+light gray major gridlines, no minor gridlines, dark gray text, and a bold
+carnelian title. Geoms with no mapped color (a one-series bar chart,
+histogram, scatter plot, or line) default to carnelian (\verb{#B31B1B}).
+
+The accessible theme changes only size and thickness: larger text, thicker
+lines, and larger points. It does not change the layout. For the full
+accessible look, pair it with \code{scale_color_cornell("accessible")} and map a
+second aesthetic such as \code{shape}, so color is never the only cue.
+
+Large text needs more horizontal room. If category labels collide, stagger
+them with \code{guides(x = guide_axis(n.dodge = 2))} or flip the chart with
+\code{coord_flip()}.
 
 These themes are unofficial and not affiliated with Cornell University.
 }
 \examples{
 library(ggplot2)
-ggplot(mpg, aes(class)) + geom_bar() + theme_cornell()
 
-ggplot(mpg, aes(displ, hwy, color = drv, shape = drv)) +
+# Standard: one series, so the bars default to carnelian
+staff_2020 <- subset(instructional_staff, year == 2020)
+ggplot(staff_2020, aes(faculty_type, percent)) +
+  geom_col() +
+  scale_x_discrete(labels = scales::label_wrap(12)) +
+  labs(title = "Instructional staff in 2020",
+       x = "Employment type", y = "Percent of staff") +
+  theme_cornell()
+
+# Standard: several series, using the brand palette
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type)) +
+  geom_line() +
+  labs(title = "Instructional staff by employment type",
+       x = "Year", y = "Percent of staff", color = "Employment type") +
+  scale_color_cornell("brand") +
+  theme_cornell()
+
+# Accessible: color plus point shape
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+  geom_line() +
   geom_point() +
+  labs(title = "Instructional staff by employment type",
+       x = "Year", y = "Percent of staff",
+       color = "Employment type", shape = "Employment type") +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
+}
+\seealso{
+\code{\link[=scale_color_cornell]{scale_color_cornell()}} for matching color scales,
+\code{\link[=cornell_palettes]{cornell_palettes()}} for the palettes, and \code{\link[=preview_cvd]{preview_cvd()}} to check a
+chart under color vision deficiency.
 }

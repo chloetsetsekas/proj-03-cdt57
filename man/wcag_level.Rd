@@ -17,5 +17,10 @@ A character vector: \code{"fails"}, \code{"graphics/large text"}
 Classify a contrast ratio by WCAG level
 }
 \examples{
-wcag_level(c(2.2, 3.3, 6.8))
+
+# Which brand-palette colors are safe for chart marks on a white background?
+pal <- cornell_palettes("brand")
+ratio <- contrast_ratio(pal)
+data.frame(color = names(pal), ratio = round(ratio, 2),
+           level = wcag_level(ratio))
 }

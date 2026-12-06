@@ -25,8 +25,32 @@ A ggplot2 scale.
 Cornell discrete color and fill scales
 }
 \examples{
+
 library(ggplot2)
-ggplot(mpg, aes(displ, hwy, color = drv)) +
+
+# Brand palette
+ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
+  geom_line() +
+  labs(x = "Year", y = "Percent of staff", color = "Employment type") +
+  scale_color_cornell("brand") +
+  theme_cornell()
+
+# Accessible palette, with shape as a second cue
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+  geom_line() +
   geom_point() +
-  scale_color_cornell("accessible")
+  labs(x = "Year", y = "Percent of staff",
+       color = "Employment type", shape = "Employment type") +
+  scale_color_cornell("accessible") +
+  theme_cornell_accessible()
+
+# Fill scale: bars colored by employment type
+staff_2020 <- subset(instructional_staff, year == 2020)
+ggplot(staff_2020, aes(faculty_type, percent, fill = faculty_type)) +
+  geom_col(show.legend = FALSE) +
+  scale_x_discrete(labels = scales::label_wrap(12)) +
+  labs(x = "Employment type", y = "Percent of staff") +
+  scale_fill_cornell("accessible") +
+  theme_cornell_accessible()
 }

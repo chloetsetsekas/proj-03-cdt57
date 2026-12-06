@@ -22,12 +22,29 @@
 #' @return A single character string.
 #' @export
 #' @examples
+#'
 #' library(ggplot2)
-#' p <- ggplot(mpg, aes(displ, hwy, color = drv, shape = drv)) +
-#'   geom_point() + labs(title = "Highway mileage by engine size")
+#'
+#' # A line chart: the trend and values for each employment type
+#' p <- ggplot(instructional_staff,
+#'             aes(year, percent, color = faculty_type, shape = faculty_type)) +
+#'   geom_line() +
+#'   geom_point() +
+#'   labs(title = "Instructional staff by employment type",
+#'        x = "Year", y = "Percent of staff",
+#'        color = "Employment type", shape = "Employment type")
 #' generate_alt_text(p)
 #'
-#' bars <- ggplot(mpg, aes(class)) + geom_bar()
+#' # Supply your own wording for the subject and groups, and add a takeaway
+#' generate_alt_text(p, subject = "percent of instructional staff",
+#'                   group_noun = "employment types",
+#'                   takeaway = "Part-time staff grew while tenured staff shrank.")
+#'
+#' # A bar chart for a single year
+#' staff_2020 <- subset(instructional_staff, year == 2020)
+#' bars <- ggplot(staff_2020, aes(faculty_type, percent)) +
+#'   geom_col() +
+#'   labs(x = "Employment type", y = "Percent of staff")
 #' generate_alt_text(bars)
 generate_alt_text <- function(
   plot,
@@ -121,10 +138,20 @@ generate_alt_text <- function(
 #' @return The plot, with alt text attached.
 #' @export
 #' @examples
+#'
 #' library(ggplot2)
-#' p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
-#' p <- add_alt_text(p, "Highway mileage falls as engine size grows.")
-#' ggplot2::get_alt_text(p)
+#' staff_2020 <- subset(instructional_staff, year == 2020)
+#' p <- ggplot(staff_2020, aes(faculty_type, percent)) +
+#'   geom_col() +
+#'   labs(x = "Employment type", y = "Percent of staff")
+#'
+#' # Attach generated alt text
+#' p1 <- add_alt_text(p)
+#' ggplot2::get_alt_text(p1)
+#'
+#' # Or write your own
+#' p2 <- add_alt_text(p, "Bar chart of the percent of instructional staff in each employment type in 2020.")
+#' ggplot2::get_alt_text(p2)
 add_alt_text <- function(plot, text = generate_alt_text(plot)) {
   stopifnot(inherits(plot, "ggplot"), is.character(text), length(text) == 1)
   plot + ggplot2::labs(alt = text)

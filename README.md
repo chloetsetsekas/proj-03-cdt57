@@ -49,7 +49,7 @@ Swap in `scale_color_cornell("brand")` and `theme_cornell()` for the standard ve
 
 ## How to cite
 
-Tsetsekas, C. (2026). *cornellviz: Cornell-styled and accessible ggplot2 themes* (R package version 0.0.0.9000). https://github.com/info3312-fa26/proj-03-cdt57
+Tsetsekas, C. (2026). *cornellviz: Cornell-styled and accessible ggplot2 themes* (R package version 0.0.0.9000). https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57
 
 ## License
 

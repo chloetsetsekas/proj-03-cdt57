@@ -22,7 +22,7 @@ navbar:
       href: "#"
     github:
       icon: fa-github
-      href: https://github.com/info3312-fa26/proj-03-cdt57
+      href: https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57
       aria-label: GitHub repository
 
 footer:

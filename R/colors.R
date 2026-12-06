@@ -8,6 +8,13 @@
 #' @param tier Optional filter: `"primary"`, `"secondary"`, or `"accent"`.
 #' @param use Optional filter: `"any"`, `"large"`, `"graphic"`, or `"background"`.
 #' @return A data frame with columns `name`, `hex`, `tier`, `use`.
+#' @details
+#' The `tier` column says whether a color is primary, secondary, or an accent in Cornell's brand guide. The `use` column is the guide's own label: `"any"` means any text size, `"large"` means large text only, `"graphic"` means graphic elements only, and `"background"` means background areas.
+#'
+#' These labels describe web design, not charts, and they are not a measure of contrast. Measure a color with [contrast_ratio()] before using it for chart marks.
+#'
+#' @seealso
+#' [contrast_ratio()] and [wcag_level()] to measure these colors, and [cornell_palettes()] for the palettes used in charts.
 #' @export
 #' @examples
 #' cornell_colors()

@@ -33,13 +33,15 @@ footer:
     unofficial: "Unofficial: not affiliated with or endorsed by Cornell University."
 
 reference:
-  - title: Standard Cornell mode
+  - title: Themes, scales, and palettes
+    desc: "Add one of these to a ggplot2 chart for the standard or the accessible Cornell look."
     contents:
       - theme_cornell
       - scale_color_cornell
       - cornell_palettes
       - cornell_colors
   - title: Accessibility tools
+    desc: "Check color contrast, preview how a chart looks with color vision deficiency, and write alt text."
     contents:
       - contrast_ratio
       - wcag_level
@@ -47,6 +49,7 @@ reference:
       - generate_alt_text
       - add_alt_text
   - title: Data
+    desc: "Example data used throughout the documentation and the Shiny app."
     contents:
       - instructional_staff
 

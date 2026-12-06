@@ -20,6 +20,13 @@
 #'   `"registered nurses"`. Defaults to the lowercased y axis label.
 #' @param group_noun Optional plural noun for the groups, e.g. `"states"`.
 #' @return A single character string.
+#' @details
+#' The description gives the chart type and title, the axes and their ranges or categories, what each color, fill, shape, or line type stands for, the trend or comparison, and key values. Groups with few values have every value listed. Larger groups get their start, end, high, and low.
+#'
+#' The nouns come from your axis labels, so the text can read as generic. Use `subject` and `group_noun` to supply better ones, and `takeaway` to add the point of the chart. Always read the result before you publish it. See `vignette("alt-text")` for guidance on writing good alt text.
+#'
+#' @seealso
+#' [add_alt_text()] to attach the text to a plot, `vignette("alt-text")`, and `vignette("worked-example")`.
 #' @export
 #' @examples
 #'
@@ -136,6 +143,13 @@ generate_alt_text <- function(
 #' @param plot A ggplot object.
 #' @param text Alt text. Defaults to `generate_alt_text(plot)`.
 #' @return The plot, with alt text attached.
+#' @details
+#' The text is stored in the plot, so it travels with the object, and the plot draws the same as before. Read it back with `ggplot2::get_alt_text()`.
+#'
+#' Whether the text reaches a reader depends on the tool that makes the final document. The most dependable way is to also set the figure's alt text where the figure is created, with `fig.alt` in R Markdown or `fig-alt` in Quarto. See `vignette("alt-text")`.
+#'
+#' @seealso
+#' [generate_alt_text()] to draft the description.
 #' @export
 #' @examples
 #'
@@ -150,7 +164,8 @@ generate_alt_text <- function(
 #' ggplot2::get_alt_text(p1)
 #'
 #' # Or write your own
-#' p2 <- add_alt_text(p, "Bar chart of the percent of instructional staff in each employment type in 2020.")
+#' alt <- "Bar chart of the percent of instructional staff in each employment type in 2020."
+#' p2 <- add_alt_text(p, alt)
 #' ggplot2::get_alt_text(p2)
 add_alt_text <- function(plot, text = generate_alt_text(plot)) {
   stopifnot(inherits(plot, "ggplot"), is.character(text), length(text) == 1)

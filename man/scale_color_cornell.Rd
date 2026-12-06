@@ -24,6 +24,15 @@ A ggplot2 scale.
 \description{
 Cornell discrete color and fill scales
 }
+\details{
+Discrete scales for ggplot2 that use a Cornell palette. \code{"brand"} uses the published Cornell web colors and leads with carnelian. \code{"accessible"} uses five colors that all have at least 3:1 contrast against white and stay distinguishable under simulated color vision deficiency.
+
+The accessible palette has five colors, so it supports up to five groups. ggplot2 stops with an error when a variable has more levels than the palette has colors. For more groups, use facets, direct labels, or fewer categories.
+
+To keep each group's color the same when you show only some of the groups, set \code{limits} to all of the levels and \code{breaks} to the ones you want to show.
+
+Pair the accessible scale with a second aesthetic, such as \code{shape}, so color is never the only cue. See \code{vignette("accessibility-choices")} for the reasoning.
+}
 \examples{
 
 library(ggplot2)
@@ -53,4 +62,7 @@ ggplot(staff_2020, aes(faculty_type, percent, fill = faculty_type)) +
   labs(x = "Employment type", y = "Percent of staff") +
   scale_fill_cornell("accessible") +
   theme_cornell_accessible()
+}
+\seealso{
+\code{\link[=cornell_palettes]{cornell_palettes()}} for the colors themselves, \code{\link[=theme_cornell]{theme_cornell()}} for the matching themes, and \code{\link[=preview_cvd]{preview_cvd()}} to check a chart under color vision deficiency.
 }

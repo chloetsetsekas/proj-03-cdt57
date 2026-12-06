@@ -17,16 +17,15 @@ Depends:
     R (>= 4.1.0)
 Imports:
     ggplot2,
-    scales,
     colorspace,
-    rlang,
     png,
     grid
 Suggests:
     testthat (>= 3.0.0),
     knitr,
     rmarkdown,
-    shiny
+    shiny,
+    scales
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.2

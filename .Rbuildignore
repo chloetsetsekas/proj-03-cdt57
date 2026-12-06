@@ -6,3 +6,6 @@
 ^pkgdown$
 ^app$
 ^data-raw$
+^\.vscode$
+^air\.toml$
+^proj-03\.Rproj$

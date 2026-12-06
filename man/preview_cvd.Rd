@@ -26,6 +26,13 @@ Renders a ggplot to a temporary PNG, transforms every pixel with
 \code{\link[colorspace:deutan]{colorspace::deutan()}}, \code{\link[colorspace:protan]{colorspace::protan()}}, \code{\link[colorspace:tritan]{colorspace::tritan()}},
 or a grayscale conversion, and draws the result.
 }
+\details{
+The plot is drawn to a temporary PNG, every pixel is transformed with the simulations in the colorspace package, and the result is drawn to the current graphics device. The legend, axes, and title change too, not just the data colors.
+
+The types are \code{"deutan"}, \code{"protan"}, and \code{"tritan"}, three kinds of color vision deficiency, and \code{"gray"}, which shows how the chart prints in black and white. The simulations are approximate, and people's vision varies.
+
+To save a preview, open a graphics device first, such as \code{png("preview.png")}, call \code{preview_cvd()}, and close it with \code{dev.off()}.
+}
 \examples{
 
 library(ggplot2)
@@ -49,4 +56,7 @@ p_acc <- ggplot(instructional_staff,
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 preview_cvd(p_acc, "gray")
+}
+\seealso{
+\code{\link[=contrast_ratio]{contrast_ratio()}} to measure a color, \code{\link[=scale_color_cornell]{scale_color_cornell()}} for the palettes, and \code{vignette("accessibility-choices")} for a full example.
 }

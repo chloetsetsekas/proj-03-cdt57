@@ -17,10 +17,18 @@ Numeric vector of contrast ratios (1 to 21).
 \description{
 WCAG contrast ratio between colors
 }
+\details{
+The ratio follows the Web Content Accessibility Guidelines (WCAG 2). It runs from 1 (no difference) to 21 (black on white). WCAG asks for at least 3:1 for graphics and large text, and at least 4.5:1 for normal text.
+
+The ratio compares a color with its background. It does not say whether two chart colors can be told apart from each other, so a chart can pass this check and still be hard to read in grayscale. Use \code{\link[=preview_cvd]{preview_cvd()}} to check that.
+}
 \examples{
 
 # Contrast against white for the colors used to plot the five employment types
 pal <- cornell_palettes("accessible")
 data.frame(color = names(pal), hex = unname(pal),
            ratio = round(contrast_ratio(pal), 2))
+}
+\seealso{
+\code{\link[=wcag_level]{wcag_level()}} to turn a ratio into a level, \code{\link[=preview_cvd]{preview_cvd()}} to preview a chart, and \code{\link[=cornell_colors]{cornell_colors()}} for the Cornell colors.
 }

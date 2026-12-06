@@ -41,6 +41,10 @@ explains the real-world point.
 \details{
 Only the first non-smooth layer is described, and facets are ignored.
 Values are rounded to three significant digits.
+
+The description gives the chart type and title, the axes and their ranges or categories, what each color, fill, shape, or line type stands for, the trend or comparison, and key values. Groups with few values have every value listed. Larger groups get their start, end, high, and low.
+
+The nouns come from your axis labels, so the text can read as generic. Use \code{subject} and \code{group_noun} to supply better ones, and \code{takeaway} to add the point of the chart. Always read the result before you publish it. See \code{vignette("alt-text")} for guidance on writing good alt text.
 }
 \examples{
 
@@ -67,4 +71,7 @@ bars <- ggplot(staff_2020, aes(faculty_type, percent)) +
   geom_col() +
   labs(x = "Employment type", y = "Percent of staff")
 generate_alt_text(bars)
+}
+\seealso{
+\code{\link[=add_alt_text]{add_alt_text()}} to attach the text to a plot, \code{vignette("alt-text")}, and \code{vignette("worked-example")}.
 }

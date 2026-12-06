@@ -19,7 +19,15 @@ Returns the colors from Cornell's published web palette, along with the
 guide's own usage tier: \code{"any"} text size, \code{"large"} text only, or
 \code{"graphic"} elements only.
 }
+\details{
+The \code{tier} column says whether a color is primary, secondary, or an accent in Cornell's brand guide. The \code{use} column is the guide's own label: \code{"any"} means any text size, \code{"large"} means large text only, \code{"graphic"} means graphic elements only, and \code{"background"} means background areas.
+
+These labels describe web design, not charts, and they are not a measure of contrast. Measure a color with \code{\link[=contrast_ratio]{contrast_ratio()}} before using it for chart marks.
+}
 \examples{
 cornell_colors()
 cornell_colors(tier = "accent")
+}
+\seealso{
+\code{\link[=contrast_ratio]{contrast_ratio()}} and \code{\link[=wcag_level]{wcag_level()}} to measure these colors, and \code{\link[=cornell_palettes]{cornell_palettes()}} for the palettes used in charts.
 }

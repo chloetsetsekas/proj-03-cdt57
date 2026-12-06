@@ -4,6 +4,13 @@
 #' @param fg Foreground color(s) as hex strings.
 #' @param bg Background color (single value). Default white.
 #' @return Numeric vector of contrast ratios (1 to 21).
+#' @details
+#' The ratio follows the Web Content Accessibility Guidelines (WCAG 2). It runs from 1 (no difference) to 21 (black on white). WCAG asks for at least 3:1 for graphics and large text, and at least 4.5:1 for normal text.
+#'
+#' The ratio compares a color with its background. It does not say whether two chart colors can be told apart from each other, so a chart can pass this check and still be hard to read in grayscale. Use [preview_cvd()] to check that.
+#'
+#' @seealso
+#' [wcag_level()] to turn a ratio into a level, [preview_cvd()] to preview a chart, and [cornell_colors()] for the Cornell colors.
 #' @export
 #' @examples
 #'
@@ -28,6 +35,11 @@ relative_luminance <- function(hex) {
 #' @param ratio Numeric contrast ratio(s), e.g. from [contrast_ratio()].
 #' @return A character vector: `"fails"`, `"graphics/large text"`
 #'   (at least 3:1), or `"all text"` (at least 4.5:1).
+#' @details
+#' A ratio below 3 is `"fails"`. A ratio from 3 up to 4.5 is `"graphics/large text"`, which is enough for chart marks and large text. A ratio of 4.5 or more is `"all text"`.
+#'
+#' @seealso
+#' [contrast_ratio()] to compute a ratio, and [cornell_colors()] for the Cornell colors.
 #' @export
 #' @examples
 #'

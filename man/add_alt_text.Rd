@@ -19,6 +19,11 @@ Stores alt text in the plot with \code{labs(alt = )}. Recent versions of knitr
 and Quarto can use it as the figure's alt text; you can also read it back
 with \code{\link[ggplot2:get_alt_text]{ggplot2::get_alt_text()}}.
 }
+\details{
+The text is stored in the plot, so it travels with the object, and the plot draws the same as before. Read it back with \code{ggplot2::get_alt_text()}.
+
+Whether the text reaches a reader depends on the tool that makes the final document. The most dependable way is to also set the figure's alt text where the figure is created, with \code{fig.alt} in R Markdown or \code{fig-alt} in Quarto. See \code{vignette("alt-text")}.
+}
 \examples{
 
 library(ggplot2)
@@ -32,6 +37,10 @@ p1 <- add_alt_text(p)
 ggplot2::get_alt_text(p1)
 
 # Or write your own
-p2 <- add_alt_text(p, "Bar chart of the percent of instructional staff in each employment type in 2020.")
+alt <- "Bar chart of the percent of instructional staff in each employment type in 2020."
+p2 <- add_alt_text(p, alt)
 ggplot2::get_alt_text(p2)
+}
+\seealso{
+\code{\link[=generate_alt_text]{generate_alt_text()}} to draft the description.
 }

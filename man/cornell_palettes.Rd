@@ -19,6 +19,11 @@ least 3:1 contrast against white, ordered so they stay distinguishable
 under red-green color vision deficiency and in grayscale. It has five
 colors; pair it with shape or linetype redundancy.
 }
+\details{
+\code{"brand"} has six colors from Cornell's published web palette, led by carnelian. Some of them, such as the lighter orange and green, have less than 3:1 contrast against white, which can make chart marks hard to see.
+
+\code{"accessible"} has five colors: navy, orange, blue, carnelian, and a neutral gray. The gray is not a Cornell brand color. Every color has at least 3:1 contrast against white.
+}
 \examples{
 
 cornell_palettes("accessible")
@@ -29,4 +34,7 @@ library(ggplot2)
 ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
   geom_line() +
   scale_color_manual(values = unname(cornell_palettes("accessible")))
+}
+\seealso{
+\code{\link[=scale_color_cornell]{scale_color_cornell()}} to use a palette in a chart, \code{\link[=cornell_colors]{cornell_colors()}} for the full list of Cornell colors, and \code{\link[=contrast_ratio]{contrast_ratio()}} to measure a color.
 }

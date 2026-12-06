@@ -8,6 +8,13 @@
 #'
 #' @param name `"brand"` or `"accessible"`.
 #' @return A named character vector of hex colors.
+#' @details
+#' `"brand"` has six colors from Cornell's published web palette, led by carnelian. Some of them, such as the lighter orange and green, have less than 3:1 contrast against white, which can make chart marks hard to see.
+#'
+#' `"accessible"` has five colors: navy, orange, blue, carnelian, and a neutral gray. The gray is not a Cornell brand color. Every color has at least 3:1 contrast against white.
+#'
+#' @seealso
+#' [scale_color_cornell()] to use a palette in a chart, [cornell_colors()] for the full list of Cornell colors, and [contrast_ratio()] to measure a color.
 #' @export
 #' @examples
 #'
@@ -47,6 +54,17 @@ cornell_palettes <- function(name = c("brand", "accessible")) {
 #' @param ... Passed to [ggplot2::scale_colour_manual()] or
 #'   [ggplot2::scale_fill_manual()].
 #' @return A ggplot2 scale.
+#' @details
+#' Discrete scales for ggplot2 that use a Cornell palette. `"brand"` uses the published Cornell web colors and leads with carnelian. `"accessible"` uses five colors that all have at least 3:1 contrast against white and stay distinguishable under simulated color vision deficiency.
+#'
+#' The accessible palette has five colors, so it supports up to five groups. ggplot2 stops with an error when a variable has more levels than the palette has colors. For more groups, use facets, direct labels, or fewer categories.
+#'
+#' To keep each group's color the same when you show only some of the groups, set `limits` to all of the levels and `breaks` to the ones you want to show.
+#'
+#' Pair the accessible scale with a second aesthetic, such as `shape`, so color is never the only cue. See `vignette("accessibility-choices")` for the reasoning.
+#'
+#' @seealso
+#' [cornell_palettes()] for the colors themselves, [theme_cornell()] for the matching themes, and [preview_cvd()] to check a chart under color vision deficiency.
 #' @export
 #' @examples
 #'

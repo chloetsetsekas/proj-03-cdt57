@@ -8,6 +8,15 @@
 #' @param type One of `"deutan"`, `"protan"`, `"tritan"`, or `"gray"`.
 #' @param width,height Size in inches used for the preview render.
 #' @return Invisibly, the transformed image array.
+#' @details
+#' The plot is drawn to a temporary PNG, every pixel is transformed with the simulations in the colorspace package, and the result is drawn to the current graphics device. The legend, axes, and title change too, not just the data colors.
+#'
+#' The types are `"deutan"`, `"protan"`, and `"tritan"`, three kinds of color vision deficiency, and `"gray"`, which shows how the chart prints in black and white. The simulations are approximate, and people's vision varies.
+#'
+#' To save a preview, open a graphics device first, such as `png("preview.png")`, call `preview_cvd()`, and close it with `dev.off()`.
+#'
+#' @seealso
+#' [contrast_ratio()] to measure a color, [scale_color_cornell()] for the palettes, and `vignette("accessibility-choices")` for a full example.
 #' @export
 #' @examples
 #'

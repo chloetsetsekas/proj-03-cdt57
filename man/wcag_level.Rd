@@ -16,6 +16,9 @@ A character vector: \code{"fails"}, \code{"graphics/large text"}
 \description{
 Classify a contrast ratio by WCAG level
 }
+\details{
+A ratio below 3 is \code{"fails"}. A ratio from 3 up to 4.5 is \code{"graphics/large text"}, which is enough for chart marks and large text. A ratio of 4.5 or more is \code{"all text"}.
+}
 \examples{
 
 # Which brand-palette colors are safe for chart marks on a white background?
@@ -23,4 +26,7 @@ pal <- cornell_palettes("brand")
 ratio <- contrast_ratio(pal)
 data.frame(color = names(pal), ratio = round(ratio, 2),
            level = wcag_level(ratio))
+}
+\seealso{
+\code{\link[=contrast_ratio]{contrast_ratio()}} to compute a ratio, and \code{\link[=cornell_colors]{cornell_colors()}} for the Cornell colors.
 }

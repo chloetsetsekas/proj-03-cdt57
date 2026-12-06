@@ -1,0 +1,133 @@
+# cornellviz
+
+> **Unofficial.** This package is not affiliated with or endorsed by
+> Cornell University.
+
+**Cornell-styled ggplot2 charts, plus an accessible version for readers
+with color blindness or low vision.**
+
+[Try it out](#)   Compare the versions and see generated alternative
+text in a Shiny app.
+
+## Before and after
+
+The same chart in ggplot2’s default style, standard Cornell, and
+accessible Cornell.
+
+**Default ggplot2**
+
+![Line chart of instructional staff by employment type in the default
+ggplot2 style, with a gray background and default colors. Part-time
+staff rise from 24 percent in 1975 to about 42 percent in 2014, then
+fall to about 35 percent. Full-time tenured staff fall from 29 percent
+to about 15 percent.](reference/figures/staff-default.png)
+
+**Standard Cornell**
+
+![The same line chart in the standard Cornell style, with a white
+background, light gray gridlines, a carnelian title, and a palette that
+leads with carnelian red.](reference/figures/staff-standard.png)
+
+**Accessible Cornell**
+
+![The same line chart in the accessible Cornell style, with larger text,
+thicker lines, a high-contrast palette, and a different point shape for
+each employment type.](reference/figures/staff-accessible.png)
+
+## Who it’s for
+
+cornellviz is for anyone at Cornell who makes charts: students writing
+reports, staff building dashboards, and researchers preparing figures.
+You don’t need to know the color or accessibility rules. Pick a version
+and add one line to your ggplot2 code.
+
+## Install and use
+
+``` r
+
+# install.packages("remotes")
+remotes::install_github("info3312-fa26/proj-03-cdt57")
+```
+
+``` r
+
+library(cornellviz)
+library(ggplot2)
+
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+  geom_line() +
+  geom_point() +
+  scale_color_cornell("accessible") +
+  theme_cornell_accessible()
+```
+
+Swap in `scale_color_cornell("brand")` and
+[`theme_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
+for the standard version.
+
+## How to cite
+
+Tsetsekas, C. (2026). *cornellviz: Cornell-styled and accessible ggplot2
+themes* (R package version 0.0.0.9000).
+<https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57>
+
+## License
+
+MIT. See the [license
+file](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/LICENSE.md).
+
+# Package index
+
+## Themes, scales, and palettes
+
+Add one of these to a ggplot2 chart for the standard or the accessible
+Cornell look.
+
+- [`theme_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
+  [`theme_cornell_accessible()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
+  : Cornell-styled ggplot2 themes
+- [`scale_color_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/scale_color_cornell.md)
+  [`scale_colour_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/scale_color_cornell.md)
+  [`scale_fill_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/scale_color_cornell.md)
+  : Cornell discrete color and fill scales
+- [`cornell_palettes()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/cornell_palettes.md)
+  : Cornell discrete palettes
+- [`cornell_colors()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/cornell_colors.md)
+  : Cornell brand colors with accessibility metadata
+
+## Accessibility tools
+
+Check color contrast, preview how a chart looks with color vision
+deficiency, and write alt text.
+
+- [`contrast_ratio()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/contrast_ratio.md)
+  : WCAG contrast ratio between colors
+- [`wcag_level()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/wcag_level.md)
+  : Classify a contrast ratio by WCAG level
+- [`preview_cvd()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/preview_cvd.md)
+  : Preview a plot under simulated color vision deficiency
+- [`generate_alt_text()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/generate_alt_text.md)
+  : Generate alt text for a ggplot
+- [`add_alt_text()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/add_alt_text.md)
+  : Attach alt text to a ggplot
+
+## Data
+
+Example data used throughout the documentation and the Shiny app.
+
+- [`instructional_staff`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/instructional_staff.md)
+  : Instructional staff by employment type
+
+# Articles
+
+### Articles
+
+- [Getting
+  started](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/getting-started.md):
+- [Accessibility
+  choices](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/accessibility-choices.md):
+- [Writing alt
+  text](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/alt-text.md):
+- [A worked
+  example](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/worked-example.md):

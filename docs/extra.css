@@ -1,0 +1,5 @@
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+blockquote { border-left: 4px solid #B31B1B; }
+.navbar .nav-link { font-weight: 500; }

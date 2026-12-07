@@ -14,7 +14,7 @@ blindness or low vision. This article walks through both, using the
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("info3312-fa26/proj-03-cdt57")
+remotes::install_github("chloetsetsekas/proj-03-cdt57")
 ```
 
 ``` r

@@ -80,7 +80,7 @@ ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
 
 Before sharing, preview the chart without color. `preview_cvd()` can simulate three kinds of color blindness, and a grayscale view that shows how it prints in black and white.
 
-```{r}
+```{r, eval = FALSE}
 preview_cvd(brand_chart, "gray")
 ```
 

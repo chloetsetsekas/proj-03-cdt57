@@ -17,9 +17,9 @@ cornellviz adds a Cornell look to your ggplot2 charts. It comes in two versions:
 
 ## Install
 
-```{r}
+```{r, eval = FALSE}
 # install.packages("remotes")
-remotes::install_github("info3312-fa26/proj-03-cdt57")
+remotes::install_github("chloetsetsekas/proj-03-cdt57")
 ```
 
 ```{r}

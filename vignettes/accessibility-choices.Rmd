@@ -17,6 +17,7 @@ cornellviz has two versions because the brand palette and the needs of readers d
 
 ```{r, eval = TRUE}
 library(cornellviz)
+library(ggplot2)
 ```
 
 ## The problem

@@ -10,6 +10,7 @@ evidence behind the accessible version.
 ``` r
 
 library(cornellviz)
+library(ggplot2)
 ```
 
 ## The problem

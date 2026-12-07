@@ -2,7 +2,7 @@
 title: "A Worked Example"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{A worked example}
+  %\VignetteIndexEntry{A Worked Example}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

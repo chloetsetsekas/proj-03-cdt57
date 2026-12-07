@@ -2,7 +2,7 @@
 title: "Writing Alt Text"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Writing alt text}
+  %\VignetteIndexEntry{Writing Alt Text}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

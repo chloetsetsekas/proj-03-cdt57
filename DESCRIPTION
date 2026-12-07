@@ -16,7 +16,7 @@ Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.1.0)
 Imports:
-    ggplot2,
+    ggplot2 (>= 4.0.0),
     colorspace,
     png,
     grid
@@ -30,5 +30,5 @@ Config/testthat/edition: 3
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.2
 LazyData: true
-URL: https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57
+URL: https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/, https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57
 BugReports: https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/issues

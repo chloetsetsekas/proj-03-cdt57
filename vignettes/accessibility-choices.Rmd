@@ -2,7 +2,7 @@
 title: "Accessibility Choices"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Accessibility choices}
+  %\VignetteIndexEntry{Accessibility Choices}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

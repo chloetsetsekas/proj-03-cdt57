@@ -301,8 +301,10 @@ ui <- fluidPage(
 library(cornellviz)
 library(ggplot2)
 
-ggplot(mpg, aes(class)) +
-  geom_bar() +
+ggplot(instructional_staff,
+       aes(year, percent, color = faculty_type)) +
+  geom_line() +
+  scale_color_cornell() +
   theme_cornell()
 
 # For the accessible version:
@@ -314,7 +316,7 @@ ggplot(mpg, aes(class)) +
                 card_header("About the data"),
                 card_body(
                   p(
-                    "The charts show the percent of instructional staff in each employment type over time. It is used to help viewers visualize the package before using it to build their own charts. Data from a report by AAUP."
+                    "The charts show the percent of instructional staff in each employment type over time. It is used to help viewers visualize the package before using it to build their own charts. The data is a course dataset for Cornell INFO 3312, provided by the instructor and based on the AAUP report Trends in Instructional Staff Employment Status, 1975-2011. Values after 2011 are an extension supplied for the course and are not official AAUP figures."
                   ),
                   p(
                     "This app and package are unofficial and are not affiliated with Cornell University."

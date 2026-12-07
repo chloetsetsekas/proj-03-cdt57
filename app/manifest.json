@@ -377,16 +377,16 @@
         "RemoteRepo": "proj-03-cdt57",
         "RemoteUsername": "chloetsetsekas",
         "RemoteRef": "HEAD",
-        "RemoteSha": "cf9e7f50230bfe6b90e49c61f4cf8d89a95d1394",
+        "RemoteSha": "6f139776b8d059d218fbfbacf12bf85776c1358f",
         "GithubRepo": "proj-03-cdt57",
         "GithubUsername": "chloetsetsekas",
         "GithubRef": "HEAD",
-        "GithubSHA1": "cf9e7f50230bfe6b90e49c61f4cf8d89a95d1394",
+        "GithubSHA1": "6f139776b8d059d218fbfbacf12bf85776c1358f",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-06 22:53:19 UTC; cdt57",
+        "Packaged": "2026-12-07 03:01:59 UTC; cdt57",
         "Author": "Chloe Tsetsekas [aut, cre]",
         "Maintainer": "Chloe Tsetsekas <cdt57@cornell.edu>",
-        "Built": "R 4.6.1; ; 2026-12-06 22:53:19 UTC; unix"
+        "Built": "R 4.6.1; ; 2026-12-07 03:01:59 UTC; unix"
       }
     },
     "cpp11": {
@@ -1603,7 +1603,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "2a9fd05b07fb8e088218beba3363cd7c"
+      "checksum": "ea09080a3cc3cfd17e5419b7daf1cc03"
     },
     "instructional-staff-extended.csv": {
       "checksum": "812ae7c0363e15c6f3ef95e677df1dbc"

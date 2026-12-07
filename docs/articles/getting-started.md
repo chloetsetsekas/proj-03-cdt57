@@ -1,4 +1,4 @@
-# Getting started
+# Getting Started
 
 cornellviz adds a Cornell look to your ggplot2 charts. It comes in two
 versions: a **standard** version for on-brand charts, and an
@@ -37,8 +37,11 @@ staff_2020 <- subset(instructional_staff, year == 2020)
 ggplot(staff_2020, aes(faculty_type, percent)) +
   geom_col() +
   scale_x_discrete(labels = scales::label_wrap(12)) +
-  labs(title = "Instructional staff in 2020",
-       x = "Employment type", y = "Percent of staff") +
+  labs(
+    title = "Instructional staff in 2020",
+    x = "Employment type",
+    y = "Percent of staff"
+  ) +
   theme_cornell()
 ```
 
@@ -60,8 +63,12 @@ carnelian.
 
 ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
   geom_line() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff", color = "Employment type") +
+  labs(
+    title = "Instructional staff by employment type",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type"
+  ) +
   scale_color_cornell("brand") +
   theme_cornell()
 ```
@@ -83,18 +90,24 @@ for filled shapes such as bars.
 ## Switch to the accessible version
 
 Change two things: the scale and the theme. Then map a second visual
-cue, such as `shape`, to the same variable, so color is never the only
-way to tell the groups apart.
+cue, such as `shape`, to the same variable, so color isn’t the only way
+to tell the groups apart.
 
 ``` r
 
-ggplot(instructional_staff,
-       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff",
-       color = "Employment type", shape = "Employment type") +
+  labs(
+    title = "Instructional staff by employment type",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type",
+    shape = "Employment type"
+  ) +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 ```
@@ -107,7 +120,7 @@ The same line chart in the accessible version, with larger text, thicker
 lines, a high-contrast palette, and a different point shape for each
 employment type.
 
-The accessible theme has the same layout as the standard one, with
+The accessible theme has the same layout as the standard one, just with
 larger text, thicker lines, and larger points. Its palette has five
 colors, and all of them have strong contrast against a white background.
 
@@ -126,9 +139,6 @@ cornell_palettes("brand")
 |----------------|-------------------------------------------------|
 | `"brand"`      | carnelian, blue, navy, orange, green, warm gray |
 | `"accessible"` | navy, orange, blue, carnelian, gray             |
-
-The accessible palette has five colors, so it supports up to five
-groups. With more groups, use shapes, direct labels, or facets.
 
 ## Which version should I use?
 

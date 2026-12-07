@@ -2,7 +2,7 @@
 #'
 #' Two complete ggplot2 themes with the same layout. `theme_cornell()` is the
 #' standard Cornell look. `theme_cornell_accessible()` is the same look made
-#' easier to read for people with low vision or color blindness.
+#' easier to read for people with low vision or color vision deficiencies.
 #'
 #' @details
 #' Both themes are built on [ggplot2::theme_minimal()]: a white background,
@@ -13,7 +13,7 @@
 #' The accessible theme changes only size and thickness: larger text, thicker
 #' lines, and larger points. It does not change the layout. For the full
 #' accessible look, pair it with `scale_color_cornell("accessible")` and map a
-#' second aesthetic such as `shape`, so color is never the only cue.
+#' second aesthetic, `shape`, so color is never the only cue.
 #'
 #' Large text needs more horizontal room. If category labels collide, stagger
 #' them with `guides(x = guide_axis(n.dodge = 2))` or flip the chart with

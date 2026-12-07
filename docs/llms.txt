@@ -3,8 +3,8 @@
 > **Unofficial.** This package is not affiliated with or endorsed by
 > Cornell University.
 
-**Cornell-styled ggplot2 charts, plus an accessible version for readers
-with color blindness or low vision.**
+**Cornell-styled charts, plus an accessible version for readers with
+color blindness or low vision.**
 
 [Try it
 out](https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud)
@@ -84,7 +84,7 @@ file](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/LICENS
 ## Themes, scales, and palettes
 
 Add one of these to a ggplot2 chart for the standard or the accessible
-Cornell look.
+Cornell theme.
 
 - [`theme_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
   [`theme_cornell_accessible()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
@@ -126,10 +126,10 @@ Example data used throughout the documentation and the Shiny app.
 ### Articles
 
 - [Getting
-  started](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/getting-started.md):
+  Started](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/getting-started.md):
 - [Accessibility
-  choices](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/accessibility-choices.md):
-- [Writing alt
-  text](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/alt-text.md):
-- [A worked
-  example](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/worked-example.md):
+  Choices](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/accessibility-choices.md):
+- [Writing Alt
+  Text](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/alt-text.md):
+- [A Worked
+  Example](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/articles/worked-example.md):

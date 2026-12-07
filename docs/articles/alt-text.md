@@ -1,9 +1,9 @@
-# Writing alt text
+# Writing Alt Text
 
 Alt text is a written description of an image. Screen readers read it
 aloud, so readers who can’t see a chart can still get what it says.
-cornellviz can draft this description from the chart itself, which saves
-you the slow part. You add the meaning.
+cornellviz can draft this description from the chart itself. You add the
+main takeaway you want your readers to get.
 
 > Unofficial: this package is not affiliated with or endorsed by Cornell
 > University.
@@ -165,45 +165,6 @@ show(ggplot2::get_alt_text(p_own))
 #> types in 2020.
 ```
 
-## Using alt text in a report
-
-How the text reaches a reader depends on where the chart ends up. Some
-tools pick up the alt text stored in the plot, but the most dependable
-way is to set it where the figure is created.
-
-In **R Markdown**, put the text in the chunk header, as in
-`{r, fig.alt = "Your description"}`. In **Quarto**, add a chunk option
-line at the top of the chunk. Either of these works:
-
-``` text
-#| fig-alt: "Bar chart of the percent of instructional staff in each employment type in 2020."
-#| fig-alt: !expr generate_alt_text(bars)
-```
-
-The second line writes the description for you when the document is
-rendered. Make sure the plot, here `bars`, has been created in an
-earlier chunk. Check the rendered page to confirm the alt text came
-through.
-
-## Write good alt text
-
-A generated description is a draft. Before you publish it:
-
-1.  **Lead with the chart type and what it shows.** “Line chart of the
-    share of staff in each employment type” tells a reader what to
-    expect.
-2.  **State the main point.** Use `takeaway` for it. A reader who only
-    hears the description should still learn what you wanted them to
-    learn.
-3.  **Include the numbers that matter.** A few key values are better
-    than all of them.
-4.  **Keep it short enough to listen to.** If the chart has many values,
-    give the pattern in the alt text and put the full data in a table
-    next to the chart.
-5.  **Read it aloud.** If it sounds awkward or confusing, rewrite it.
-6.  **Leave out phrases like “image of” or “chart showing”.** Screen
-    readers already say it is an image.
-
 ## What the generator can’t do
 
 - **It doesn’t know what the data means.** It only has your axis labels
@@ -216,7 +177,7 @@ A generated description is a draft. Before you publish it:
 - **It describes the first layer only.** If a chart has several layers,
   the first one that is not a smoothed trend line is described. Facets
   are not described separately.
-- **Numbers are rounded** to a few digits, and the text says so.
+- **Numbers are rounded** to a few digits.
 
 So treat the output as a starting point, and check it against your chart
 before you publish.

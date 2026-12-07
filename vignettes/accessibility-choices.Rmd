@@ -1,5 +1,5 @@
 ---
-title: "Accessibility choices"
+title: "Accessibility Choices"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Accessibility choices}
@@ -11,7 +11,7 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
-cornellviz has two versions because the brand palette and the needs of readers don't always line up. This article gives the reasoning and the evidence behind the accessible version. The tables below are computed when this site is built, and the charts are saved images made by `data-raw/make-figures.R`.
+cornellviz has two versions because the brand palette and the needs of readers don't always line up. This article gives the reasoning and the evidence behind the accessible version.
 
 > Unofficial: this package is not affiliated with or endorsed by Cornell University.
 
@@ -33,15 +33,22 @@ Two questions decide whether a color works in a chart:
 `cornell_colors()` lists the colors from Cornell's published palette, with the usage label from the brand guide. Here are the accent and primary colors, measured against white:
 
 ```{r, eval = TRUE}
-brand <- subset(cornell_colors(),
-                !name %in% c("white", "light_gray", "dark_warm_gray", "sea_gray"))
+brand <- subset(
+  cornell_colors(),
+  !name %in% c("white", "light_gray", "dark_warm_gray", "sea_gray")
+)
 brand$ratio <- round(contrast_ratio(brand$hex), 2)
 brand$level <- wcag_level(brand$ratio)
 
 knitr::kable(
   brand[order(-brand$ratio), c("name", "hex", "use", "ratio", "level")],
-  col.names = c("Color", "Hex", "Cornell's label", "Contrast on white",
-                "WCAG level"),
+  col.names = c(
+    "Color",
+    "Hex",
+    "Cornell's label",
+    "Contrast on white",
+    "WCAG level"
+  ),
   row.names = FALSE
 )
 ```
@@ -78,9 +85,12 @@ The brand palette leads with carnelian and uses green and orange. These shades a
 
 ```{r, eval = TRUE}
 pal <- cornell_palettes("accessible")
-knitr::kable(data.frame(Color = names(pal), Hex = unname(pal),
-                        `Contrast on white` = round(contrast_ratio(pal), 2),
-                        check.names = FALSE))
+knitr::kable(data.frame(
+  Color = names(pal),
+  Hex = unname(pal),
+  `Contrast on white` = round(contrast_ratio(pal), 2),
+  check.names = FALSE
+))
 ```
 
 Navy, link blue, and carnelian are Cornell colors. The orange is the darker "large text" orange, which passes 3:1 where the lighter "graphic elements only" orange does not. The fifth color, gray, is not a Cornell brand color.
@@ -92,14 +102,19 @@ The brand palette alone could not supply a fifth color. The table checks each Co
 
 ```{r, eval = TRUE}
 others <- unname(cornell_palettes("accessible")[1:4])
-cands <- c("Dark gray (brand)" = "#222222",
-           "Green (brand)" = "#4B7B2B",
-           "Secondary red (brand)" = "#DF1E12",
-           "Neutral gray (chosen)" = "#6E6E6E")
+cands <- c(
+  "Dark gray (brand)" = "#222222",
+  "Green (brand)" = "#4B7B2B",
+  "Secondary red (brand)" = "#DF1E12",
+  "Neutral gray (chosen)" = "#6E6E6E"
+)
 
 lab <- function(cols) {
-  grDevices::convertColor(t(grDevices::col2rgb(cols)) / 255,
-                          from = "sRGB", to = "Lab")
+  grDevices::convertColor(
+    t(grDevices::col2rgb(cols)) / 255,
+    from = "sRGB",
+    to = "Lab"
+  )
 }
 closest <- function(cols) {
   d <- as.matrix(stats::dist(lab(cols)))
@@ -107,16 +122,22 @@ closest <- function(cols) {
   round(min(d), 1)
 }
 
-res <- do.call(rbind, lapply(names(cands), function(n) {
-  set <- c(others, cands[[n]])
-  data.frame(Candidate = n, Hex = cands[[n]],
-             `Contrast on white` = round(contrast_ratio(cands[[n]]), 2),
-             Normal = closest(set),
-             Deutan = closest(colorspace::deutan(set)),
-             Protan = closest(colorspace::protan(set)),
-             Tritan = closest(colorspace::tritan(set)),
-             check.names = FALSE)
-}))
+res <- do.call(
+  rbind,
+  lapply(names(cands), function(n) {
+    set <- c(others, cands[[n]])
+    data.frame(
+      Candidate = n,
+      Hex = cands[[n]],
+      `Contrast on white` = round(contrast_ratio(cands[[n]]), 2),
+      Normal = closest(set),
+      Deutan = closest(colorspace::deutan(set)),
+      Protan = closest(colorspace::protan(set)),
+      Tritan = closest(colorspace::tritan(set)),
+      check.names = FALSE
+    )
+  })
+)
 knitr::kable(res)
 ```
 
@@ -135,8 +156,10 @@ knitr::kable(round(outer(gray, gray, Vectorize(contrast_ratio)), 2))
 Link blue and carnelian have nearly the same lightness, which is why the accessible version also uses **point shapes**. Every group gets its own shape, so a reader can follow a line even if its color looks like another's.
 
 ```{r}
-ggplot(instructional_staff,
-       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
   scale_color_cornell("accessible") +
@@ -160,7 +183,7 @@ Large text needs room. If category labels crowd each other, stagger them with `g
 ## Tradeoffs and limits
 
 - **Up to five groups.** The accessible palette has five colors. For more groups, use facets, direct labels, or fewer categories.
-- **Less of the brand.** The accessible version drops two of Cornell's accent colors for charts and adds one neutral gray that isn't a brand color. It keeps carnelian.
+- **Less of the brand.** The accessible version drops two of Cornell's accent colors for charts and adds one neutral gray that isn't a brand color.
 - **Contrast is measured against white.** If your chart has a colored background, check the ratios again with `contrast_ratio(color, bg = "#hex")`.
 - **Contrast is not the same as telling colors apart.** A 3:1 ratio is about a color against its background. It says nothing about two colors being different from each other, which is why the shapes matter.
 - **The simulations are approximate.** People's vision varies. For important charts, check with real readers.

@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Accessibility choices • cornellviz</title>
+<title>Accessibility Choices • cornellviz</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Accessibility choices">
+<meta property="og:title" content="Accessibility Choices">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,10 +35,10 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/accessibility-choices.html">Accessibility choices</a></li>
-    <li><a class="dropdown-item" href="../articles/alt-text.html">Writing alt text</a></li>
-    <li><a class="dropdown-item" href="../articles/worked-example.html">A worked example</a></li>
+<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
+    <li><a class="dropdown-item" href="../articles/accessibility-choices.html">Accessibility Choices</a></li>
+    <li><a class="dropdown-item" href="../articles/alt-text.html">Writing Alt Text</a></li>
+    <li><a class="dropdown-item" href="../articles/worked-example.html">A Worked Example</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="external-link nav-link" href="https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud">Try the Shiny app</a></li>
@@ -61,7 +61,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Accessibility choices</h1>
+      <h1>Accessibility Choices</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/blob/HEAD/vignettes/accessibility-choices.Rmd" class="external-link"><code>vignettes/accessibility-choices.Rmd</code></a></small>
@@ -72,9 +72,7 @@
     
 <p>cornellviz has two versions because the brand palette and the needs
 of readers don’t always line up. This article gives the reasoning and
-the evidence behind the accessible version. The tables below are
-computed when this site is built, and the charts are saved images made
-by <code>data-raw/make-figures.R</code>.</p>
+the evidence behind the accessible version.</p>
 <blockquote>
 <p>Unofficial: this package is not affiliated with or endorsed by
 Cornell University.</p>
@@ -111,15 +109,22 @@ entirely.</li>
 published palette, with the usage label from the brand guide. Here are
 the accent and primary colors, measured against white:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">brand</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/cornell_colors.html">cornell_colors</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>                <span class="op">!</span><span class="va">name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"light_gray"</span>, <span class="st">"dark_warm_gray"</span>, <span class="st">"sea_gray"</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">brand</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/cornell_colors.html">cornell_colors</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="op">!</span><span class="va">name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"light_gray"</span>, <span class="st">"dark_warm_gray"</span>, <span class="st">"sea_gray"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">brand</span><span class="op">$</span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/contrast_ratio.html">contrast_ratio</a></span><span class="op">(</span><span class="va">brand</span><span class="op">$</span><span class="va">hex</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">brand</span><span class="op">$</span><span class="va">level</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wcag_level.html">wcag_level</a></span><span class="op">(</span><span class="va">brand</span><span class="op">$</span><span class="va">ratio</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
 <span>  <span class="va">brand</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">brand</span><span class="op">$</span><span class="va">ratio</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"hex"</span>, <span class="st">"use"</span>, <span class="st">"ratio"</span>, <span class="st">"level"</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Color"</span>, <span class="st">"Hex"</span>, <span class="st">"Cornell's label"</span>, <span class="st">"Contrast on white"</span>,</span>
-<span>                <span class="st">"WCAG level"</span><span class="op">)</span>,</span>
+<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Color"</span>,</span>
+<span>    <span class="st">"Hex"</span>,</span>
+<span>    <span class="st">"Cornell's label"</span>,</span>
+<span>    <span class="st">"Contrast on white"</span>,</span>
+<span>    <span class="st">"WCAG level"</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  row.names <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <table class="table">
@@ -278,9 +283,12 @@ grayscale.</li>
 </ol>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cornell_palettes.html">cornell_palettes</a></span><span class="op">(</span><span class="st">"accessible"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>, Hex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>,</span>
-<span>                        `Contrast on white` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/contrast_ratio.html">contrast_ratio</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>                        check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  Color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>,</span>
+<span>  Hex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>,</span>
+<span>  `Contrast on white` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/contrast_ratio.html">contrast_ratio</a></span><span class="op">(</span><span class="va">pal</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Color</th>
@@ -330,14 +338,19 @@ the smallest difference between any two colors in the set, so a larger
 number means the closest pair is easier to tell apart.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">others</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="../reference/cornell_palettes.html">cornell_palettes</a></span><span class="op">(</span><span class="st">"accessible"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="va">cands</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Dark gray (brand)"</span> <span class="op">=</span> <span class="st">"#222222"</span>,</span>
-<span>           <span class="st">"Green (brand)"</span> <span class="op">=</span> <span class="st">"#4B7B2B"</span>,</span>
-<span>           <span class="st">"Secondary red (brand)"</span> <span class="op">=</span> <span class="st">"#DF1E12"</span>,</span>
-<span>           <span class="st">"Neutral gray (chosen)"</span> <span class="op">=</span> <span class="st">"#6E6E6E"</span><span class="op">)</span></span>
+<span><span class="va">cands</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Dark gray (brand)"</span> <span class="op">=</span> <span class="st">"#222222"</span>,</span>
+<span>  <span class="st">"Green (brand)"</span> <span class="op">=</span> <span class="st">"#4B7B2B"</span>,</span>
+<span>  <span class="st">"Secondary red (brand)"</span> <span class="op">=</span> <span class="st">"#DF1E12"</span>,</span>
+<span>  <span class="st">"Neutral gray (chosen)"</span> <span class="op">=</span> <span class="st">"#6E6E6E"</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">cols</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/convertColor.html" class="external-link">convertColor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/col2rgb.html" class="external-link">col2rgb</a></span><span class="op">(</span><span class="va">cols</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">255</span>,</span>
-<span>                          from <span class="op">=</span> <span class="st">"sRGB"</span>, to <span class="op">=</span> <span class="st">"Lab"</span><span class="op">)</span></span>
+<span>  <span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/convertColor.html" class="external-link">convertColor</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu">grDevices</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grDevices/col2rgb.html" class="external-link">col2rgb</a></span><span class="op">(</span><span class="va">cols</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">255</span>,</span>
+<span>    from <span class="op">=</span> <span class="st">"sRGB"</span>,</span>
+<span>    to <span class="op">=</span> <span class="st">"Lab"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">closest</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">cols</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="fu">lab</span><span class="op">(</span><span class="va">cols</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -345,16 +358,22 @@ number means the closest pair is easier to tell apart.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">cands</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">set</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">others</span>, <span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Candidate <span class="op">=</span> <span class="va">n</span>, Hex <span class="op">=</span> <span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>             `Contrast on white` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/contrast_ratio.html">contrast_ratio</a></span><span class="op">(</span><span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>             Normal <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="va">set</span><span class="op">)</span>,</span>
-<span>             Deutan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">deutan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>             Protan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">protan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>             Tritan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">tritan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>             check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span></span>
+<span>  <span class="va">rbind</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">cands</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">set</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">others</span>, <span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>      Candidate <span class="op">=</span> <span class="va">n</span>,</span>
+<span>      Hex <span class="op">=</span> <span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>      `Contrast on white` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/contrast_ratio.html">contrast_ratio</a></span><span class="op">(</span><span class="va">cands</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>      Normal <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="va">set</span><span class="op">)</span>,</span>
+<span>      Deutan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">deutan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      Protan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">protan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      Tritan <span class="op">=</span> <span class="fu">closest</span><span class="op">(</span><span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/simulate_cvd.html" class="external-link">tritan</a></span><span class="op">(</span><span class="va">set</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code></pre></div>
 <table style="width:100%;" class="table">
 <colgroup>
@@ -490,8 +509,10 @@ the accessible version also uses <strong>point shapes</strong>. Every
 group gets its own shape, so a reader can follow a line even if its
 color looks like another’s.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">instructional_staff</span>,</span>
-<span>       <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">percent</span>, color <span class="op">=</span> <span class="va">faculty_type</span>, shape <span class="op">=</span> <span class="va">faculty_type</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span></span>
+<span>  <span class="va">instructional_staff</span>,</span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">percent</span>, color <span class="op">=</span> <span class="va">faculty_type</span>, shape <span class="op">=</span> <span class="va">faculty_type</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_color_cornell.html">scale_color_cornell</a></span><span class="op">(</span><span class="st">"accessible"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -538,7 +559,7 @@ categories.</li>
 <li>
 <strong>Less of the brand.</strong> The accessible version drops two
 of Cornell’s accent colors for charts and adds one neutral gray that
-isn’t a brand color. It keeps carnelian.</li>
+isn’t a brand color.</li>
 <li>
 <strong>Contrast is measured against white.</strong> If your chart
 has a colored background, check the ratios again with

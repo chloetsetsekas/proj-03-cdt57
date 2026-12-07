@@ -3,7 +3,7 @@
 ## Themes, scales, and palettes
 
 Add one of these to a ggplot2 chart for the standard or the accessible
-Cornell look.
+Cornell theme.
 
 - [`theme_cornell()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)
   [`theme_cornell_accessible()`](https://pages.github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/reference/theme_cornell.md)

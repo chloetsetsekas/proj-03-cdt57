@@ -4,8 +4,8 @@
 that Cornell labels graphic-only. `"accessible"` uses only colors with
 at least 3:1 contrast against white, ordered so they stay
 distinguishable under red-green color vision deficiency and in
-grayscale. It has five colors; pair it with shape or linetype
-redundancy.
+grayscale. It has five colors; used it with point shape for double
+encoding.
 
 ## Usage
 

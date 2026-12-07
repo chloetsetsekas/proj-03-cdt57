@@ -34,7 +34,7 @@ footer:
 
 reference:
   - title: Themes, scales, and palettes
-    desc: "Add one of these to a ggplot2 chart for the standard or the accessible Cornell look."
+    desc: "Add one of these to a ggplot2 chart for the standard or the accessible Cornell theme."
     contents:
       - theme_cornell
       - scale_color_cornell

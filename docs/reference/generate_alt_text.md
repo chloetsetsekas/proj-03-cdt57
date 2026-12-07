@@ -1,9 +1,9 @@
 # Generate alt text for a ggplot
 
 Builds a detailed description of a plot from its data: chart type, axes
-and their ranges or categories, what each color, fill, shape, or
-linetype represents, and the trend or comparison the data shows. Trends
-are computed with simple rules (first versus last value, correlation,
+and their ranges or categories, what each color, fill, or shape
+represents, and the trend or comparison the data shows. Trends are
+computed with simple rules (first versus last value, correlation,
 highest and lowest values), so review the text before publishing.
 Software cannot know what the data means, so add a `takeaway` that
 explains the real-world point.
@@ -38,7 +38,7 @@ generate_alt_text(
 
 - subject:
 
-  Optional noun phrase for what the y axis measures, e.g.
+  Optional noun phrase for what the y-axis measures, e.g.
   `"registered nurses"`. Defaults to the lowercased y axis label.
 
 - group_noun:
@@ -55,10 +55,9 @@ Only the first non-smooth layer is described, and facets are ignored.
 Values are rounded to three significant digits.
 
 The description gives the chart type and title, the axes and their
-ranges or categories, what each color, fill, shape, or line type stands
-for, the trend or comparison, and key values. Groups with few values
-have every value listed. Larger groups get their start, end, high, and
-low.
+ranges or categories, what each color, fill, or shape stands for, the
+trend or comparison, and key values. Groups with few values have every
+value listed. Larger groups get their start, end, high, and low.
 
 The nouns come from your axis labels, so the text can read as generic.
 Use `subject` and `group_noun` to supply better ones, and `takeaway` to

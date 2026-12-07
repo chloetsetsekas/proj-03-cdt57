@@ -21,7 +21,7 @@ generate_alt_text(
 \item{max_values}{Plots with at most this many categories or points per
 group have every value listed.}
 
-\item{subject}{Optional noun phrase for what the y axis measures, e.g.
+\item{subject}{Optional noun phrase for what the y-axis measures, e.g.
 \code{"registered nurses"}. Defaults to the lowercased y axis label.}
 
 \item{group_noun}{Optional plural noun for the groups, e.g. \code{"states"}.}
@@ -31,7 +31,7 @@ A single character string.
 }
 \description{
 Builds a detailed description of a plot from its data: chart type, axes
-and their ranges or categories, what each color, fill, shape, or linetype
+and their ranges or categories, what each color, fill, or shape
 represents, and the trend or comparison the data shows. Trends are
 computed with simple rules (first versus last value, correlation,
 highest and lowest values), so review the text before publishing.
@@ -42,7 +42,7 @@ explains the real-world point.
 Only the first non-smooth layer is described, and facets are ignored.
 Values are rounded to three significant digits.
 
-The description gives the chart type and title, the axes and their ranges or categories, what each color, fill, shape, or line type stands for, the trend or comparison, and key values. Groups with few values have every value listed. Larger groups get their start, end, high, and low.
+The description gives the chart type and title, the axes and their ranges or categories, what each color, fill, or shape stands for, the trend or comparison, and key values. Groups with few values have every value listed. Larger groups get their start, end, high, and low.
 
 The nouns come from your axis labels, so the text can read as generic. Use \code{subject} and \code{group_noun} to supply better ones, and \code{takeaway} to add the point of the chart. Always read the result before you publish it. See \code{vignette("alt-text")} for guidance on writing good alt text.
 }

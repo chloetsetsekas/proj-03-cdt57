@@ -1,5 +1,5 @@
 ---
-title: "Getting started"
+title: "Getting Started"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting started}
@@ -37,8 +37,11 @@ staff_2020 <- subset(instructional_staff, year == 2020)
 ggplot(staff_2020, aes(faculty_type, percent)) +
   geom_col() +
   scale_x_discrete(labels = scales::label_wrap(12)) +
-  labs(title = "Instructional staff in 2020",
-       x = "Employment type", y = "Percent of staff") +
+  labs(
+    title = "Instructional staff in 2020",
+    x = "Employment type",
+    y = "Percent of staff"
+  ) +
   theme_cornell()
 ```
 
@@ -51,8 +54,12 @@ To color by group, add a Cornell color scale. `scale_color_cornell("brand")` use
 ```{r}
 ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
   geom_line() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff", color = "Employment type") +
+  labs(
+    title = "Instructional staff by employment type",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type"
+  ) +
   scale_color_cornell("brand") +
   theme_cornell()
 ```
@@ -63,23 +70,29 @@ Use `scale_fill_cornell()` for filled shapes such as bars.
 
 ## Switch to the accessible version
 
-Change two things: the scale and the theme. Then map a second visual cue, such as `shape`, to the same variable, so color is never the only way to tell the groups apart.
+Change two things: the scale and the theme. Then map a second visual cue, such as `shape`, to the same variable, so color isn't the only way to tell the groups apart.
 
 ```{r}
-ggplot(instructional_staff,
-       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff",
-       color = "Employment type", shape = "Employment type") +
+  labs(
+    title = "Instructional staff by employment type",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type",
+    shape = "Employment type"
+  ) +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 ```
 
 ![The same line chart in the accessible version, with larger text, thicker lines, a high-contrast palette, and a different point shape for each employment type.](figures/started-lines-accessible.png)
 
-The accessible theme has the same layout as the standard one, with larger text, thicker lines, and larger points. Its palette has five colors, and all of them have strong contrast against a white background.
+The accessible theme has the same layout as the standard one, just with larger text, thicker lines, and larger points. Its palette has five colors, and all of them have strong contrast against a white background.
 
 ## The palettes
 
@@ -95,7 +108,6 @@ cornell_palettes("brand")
 | `"brand"` | carnelian, blue, navy, orange, green, warm gray |
 | `"accessible"` | navy, orange, blue, carnelian, gray |
 
-The accessible palette has five colors, so it supports up to five groups. With more groups, use shapes, direct labels, or facets.
 
 ## Which version should I use?
 
@@ -108,4 +120,3 @@ The accessible palette has five colors, so it supports up to five groups. With m
 - **Crowded labels.** Larger text needs more horizontal room. Stagger category labels with `guides(x = guide_axis(n.dodge = 2))`, or flip the chart with `coord_flip()`.
 - **Fonts.** The themes use your graphics device's default font. Cornell's brand fonts are licensed, so they aren't bundled.
 - **Contrast.** To check a color yourself, use `contrast_ratio()` and `wcag_level()`.
-

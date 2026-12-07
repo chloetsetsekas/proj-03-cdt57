@@ -3,8 +3,8 @@
 > **Unofficial.** This package is not affiliated with or endorsed by
 > Cornell University.
 
-**Cornell-styled ggplot2 charts, plus an accessible version for readers
-with color blindness or low vision.**
+**Cornell-styled charts, plus an accessible version for readers with
+color blindness or low vision.**
 
 [Try it
 out](https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud)

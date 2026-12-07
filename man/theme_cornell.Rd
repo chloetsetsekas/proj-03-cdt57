@@ -22,7 +22,7 @@ A ggplot2 theme object.
 \description{
 Two complete ggplot2 themes with the same layout. \code{theme_cornell()} is the
 standard Cornell look. \code{theme_cornell_accessible()} is the same look made
-easier to read for people with low vision or color blindness.
+easier to read for people with low vision or color vision deficiencies.
 }
 \details{
 Both themes are built on \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}: a white background,
@@ -33,7 +33,7 @@ histogram, scatter plot, or line) default to carnelian (\verb{#B31B1B}).
 The accessible theme changes only size and thickness: larger text, thicker
 lines, and larger points. It does not change the layout. For the full
 accessible look, pair it with \code{scale_color_cornell("accessible")} and map a
-second aesthetic such as \code{shape}, so color is never the only cue.
+second aesthetic, \code{shape}, so color is never the only cue.
 
 Large text needs more horizontal room. If category labels collide, stagger
 them with \code{guides(x = guide_axis(n.dodge = 2))} or flip the chart with

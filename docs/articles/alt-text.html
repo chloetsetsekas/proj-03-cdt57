@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Writing alt text • cornellviz</title>
+<title>Writing Alt Text • cornellviz</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Writing alt text">
+<meta property="og:title" content="Writing Alt Text">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,10 +35,10 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting started</a></li>
-    <li><a class="dropdown-item" href="../articles/accessibility-choices.html">Accessibility choices</a></li>
-    <li><a class="dropdown-item" href="../articles/alt-text.html">Writing alt text</a></li>
-    <li><a class="dropdown-item" href="../articles/worked-example.html">A worked example</a></li>
+<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
+    <li><a class="dropdown-item" href="../articles/accessibility-choices.html">Accessibility Choices</a></li>
+    <li><a class="dropdown-item" href="../articles/alt-text.html">Writing Alt Text</a></li>
+    <li><a class="dropdown-item" href="../articles/worked-example.html">A Worked Example</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="external-link nav-link" href="https://01a24d1d-b6df-3a9c-f627-916783b9ace0.share.connect.posit.cloud">Try the Shiny app</a></li>
@@ -61,7 +61,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Writing alt text</h1>
+      <h1>Writing Alt Text</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.coecis.cornell.edu/info3312-fa26/proj-03-cdt57/blob/HEAD/vignettes/alt-text.Rmd" class="external-link"><code>vignettes/alt-text.Rmd</code></a></small>
@@ -72,8 +72,8 @@
     
 <p>Alt text is a written description of an image. Screen readers read it
 aloud, so readers who can’t see a chart can still get what it says.
-cornellviz can draft this description from the chart itself, which saves
-you the slow part. You add the meaning.</p>
+cornellviz can draft this description from the chart itself. You add the
+main takeaway you want your readers to get.</p>
 <blockquote>
 <p>Unofficial: this package is not affiliated with or endorsed by
 Cornell University.</p>
@@ -228,51 +228,6 @@ pass your own text.</p>
 <span><span class="co">#&gt; types in 2020.</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="using-alt-text-in-a-report">Using alt text in a report<a class="anchor" aria-label="anchor" href="#using-alt-text-in-a-report"></a>
-</h2>
-<p>How the text reaches a reader depends on where the chart ends up.
-Some tools pick up the alt text stored in the plot, but the most
-dependable way is to set it where the figure is created.</p>
-<p>In <strong>R Markdown</strong>, put the text in the chunk header, as
-in <code>{r, fig.alt = "Your description"}</code>. In
-<strong>Quarto</strong>, add a chunk option line at the top of the
-chunk. Either of these works:</p>
-<pre class="text"><code><span><span class="co">#| fig-alt: "Bar chart of the percent of instructional staff in each employment type in 2020."</span></span>
-<span><span class="co">#| fig-alt: !expr generate_alt_text(bars)</span></span></code></pre>
-<p>The second line writes the description for you when the document is
-rendered. Make sure the plot, here <code>bars</code>, has been created
-in an earlier chunk. Check the rendered page to confirm the alt text
-came through.</p>
-</div>
-<div class="section level2">
-<h2 id="write-good-alt-text">Write good alt text<a class="anchor" aria-label="anchor" href="#write-good-alt-text"></a>
-</h2>
-<p>A generated description is a draft. Before you publish it:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Lead with the chart type and what it shows.</strong> “Line
-chart of the share of staff in each employment type” tells a reader what
-to expect.</li>
-<li>
-<strong>State the main point.</strong> Use <code>takeaway</code> for
-it. A reader who only hears the description should still learn what you
-wanted them to learn.</li>
-<li>
-<strong>Include the numbers that matter.</strong> A few key values
-are better than all of them.</li>
-<li>
-<strong>Keep it short enough to listen to.</strong> If the chart has
-many values, give the pattern in the alt text and put the full data in a
-table next to the chart.</li>
-<li>
-<strong>Read it aloud.</strong> If it sounds awkward or confusing,
-rewrite it.</li>
-<li>
-<strong>Leave out phrases like “image of” or “chart
-showing”.</strong> Screen readers already say it is an image.</li>
-</ol>
-</div>
-<div class="section level2">
 <h2 id="what-the-generator-cant-do">What the generator can’t do<a class="anchor" aria-label="anchor" href="#what-the-generator-cant-do"></a>
 </h2>
 <ul>
@@ -290,8 +245,7 @@ points, and it may miss a pattern you consider important.</li>
 several layers, the first one that is not a smoothed trend line is
 described. Facets are not described separately.</li>
 <li>
-<strong>Numbers are rounded</strong> to a few digits, and the text
-says so.</li>
+<strong>Numbers are rounded</strong> to a few digits.</li>
 </ul>
 <p>So treat the output as a starting point, and check it against your
 chart before you publish.</p>

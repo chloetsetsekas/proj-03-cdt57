@@ -1,5 +1,5 @@
 ---
-title: "A worked example"
+title: "A Worked Example"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{A worked example}
@@ -118,7 +118,7 @@ preview_cvd(final, "gray")
 
 ![The accessible chart in grayscale. The five lines are different shades of gray and each has its own point shape, so the groups can still be told apart.](figures/worked-final-gray.png)
 
-Some lines are still similar in shade, but the shapes now separate them. This is what "color is never the only cue" means.
+Some lines are still similar in shade, but the shapes now separate them.
 
 ## Step 7: describe it in words
 
@@ -150,7 +150,7 @@ alt <- generate_alt_text(alt_plot,
 show(alt)
 ```
 
-Read the result before you use it. It gives the chart type and title, the axes, what each color and shape stands for, the trend and key values for each group, and the takeaway. If a sentence doesn't sound right, edit the text. It is your description.
+Read the result before you use it. It gives the chart type and title, the axes, what each color and shape stands for, the trend and key values for each group, and the takeaway. If a sentence doesn't sound right, edit the text.
 
 ## Step 8: put it together
 

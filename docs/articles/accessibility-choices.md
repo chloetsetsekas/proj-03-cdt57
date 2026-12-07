@@ -1,10 +1,8 @@
-# Accessibility choices
+# Accessibility Choices
 
 cornellviz has two versions because the brand palette and the needs of
 readers don’t always line up. This article gives the reasoning and the
-evidence behind the accessible version. The tables below are computed
-when this site is built, and the charts are saved images made by
-`data-raw/make-figures.R`.
+evidence behind the accessible version.
 
 > Unofficial: this package is not affiliated with or endorsed by Cornell
 > University.
@@ -42,15 +40,22 @@ against white:
 
 ``` r
 
-brand <- subset(cornell_colors(),
-                !name %in% c("white", "light_gray", "dark_warm_gray", "sea_gray"))
+brand <- subset(
+  cornell_colors(),
+  !name %in% c("white", "light_gray", "dark_warm_gray", "sea_gray")
+)
 brand$ratio <- round(contrast_ratio(brand$hex), 2)
 brand$level <- wcag_level(brand$ratio)
 
 knitr::kable(
   brand[order(-brand$ratio), c("name", "hex", "use", "ratio", "level")],
-  col.names = c("Color", "Hex", "Cornell's label", "Contrast on white",
-                "WCAG level"),
+  col.names = c(
+    "Color",
+    "Hex",
+    "Cornell's label",
+    "Contrast on white",
+    "WCAG level"
+  ),
   row.names = FALSE
 )
 ```
@@ -142,9 +147,12 @@ relies on color alone fails some readers.
 ``` r
 
 pal <- cornell_palettes("accessible")
-knitr::kable(data.frame(Color = names(pal), Hex = unname(pal),
-                        `Contrast on white` = round(contrast_ratio(pal), 2),
-                        check.names = FALSE))
+knitr::kable(data.frame(
+  Color = names(pal),
+  Hex = unname(pal),
+  `Contrast on white` = round(contrast_ratio(pal), 2),
+  check.names = FALSE
+))
 ```
 
 | Color     | Hex      | Contrast on white |
@@ -171,14 +179,19 @@ number means the closest pair is easier to tell apart.
 ``` r
 
 others <- unname(cornell_palettes("accessible")[1:4])
-cands <- c("Dark gray (brand)" = "#222222",
-           "Green (brand)" = "#4B7B2B",
-           "Secondary red (brand)" = "#DF1E12",
-           "Neutral gray (chosen)" = "#6E6E6E")
+cands <- c(
+  "Dark gray (brand)" = "#222222",
+  "Green (brand)" = "#4B7B2B",
+  "Secondary red (brand)" = "#DF1E12",
+  "Neutral gray (chosen)" = "#6E6E6E"
+)
 
 lab <- function(cols) {
-  grDevices::convertColor(t(grDevices::col2rgb(cols)) / 255,
-                          from = "sRGB", to = "Lab")
+  grDevices::convertColor(
+    t(grDevices::col2rgb(cols)) / 255,
+    from = "sRGB",
+    to = "Lab"
+  )
 }
 closest <- function(cols) {
   d <- as.matrix(stats::dist(lab(cols)))
@@ -186,16 +199,22 @@ closest <- function(cols) {
   round(min(d), 1)
 }
 
-res <- do.call(rbind, lapply(names(cands), function(n) {
-  set <- c(others, cands[[n]])
-  data.frame(Candidate = n, Hex = cands[[n]],
-             `Contrast on white` = round(contrast_ratio(cands[[n]]), 2),
-             Normal = closest(set),
-             Deutan = closest(colorspace::deutan(set)),
-             Protan = closest(colorspace::protan(set)),
-             Tritan = closest(colorspace::tritan(set)),
-             check.names = FALSE)
-}))
+res <- do.call(
+  rbind,
+  lapply(names(cands), function(n) {
+    set <- c(others, cands[[n]])
+    data.frame(
+      Candidate = n,
+      Hex = cands[[n]],
+      `Contrast on white` = round(contrast_ratio(cands[[n]]), 2),
+      Normal = closest(set),
+      Deutan = closest(colorspace::deutan(set)),
+      Protan = closest(colorspace::protan(set)),
+      Tritan = closest(colorspace::tritan(set)),
+      check.names = FALSE
+    )
+  })
+)
 knitr::kable(res)
 ```
 
@@ -243,8 +262,10 @@ another’s.
 
 ``` r
 
-ggplot(instructional_staff,
-       aes(year, percent, color = faculty_type, shape = faculty_type)) +
+ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
   scale_color_cornell("accessible") +
@@ -287,7 +308,7 @@ with `guides(x = guide_axis(n.dodge = 2))` or flip the chart with
   more groups, use facets, direct labels, or fewer categories.
 - **Less of the brand.** The accessible version drops two of Cornell’s
   accent colors for charts and adds one neutral gray that isn’t a brand
-  color. It keeps carnelian.
+  color.
 - **Contrast is measured against white.** If your chart has a colored
   background, check the ratios again with
   `contrast_ratio(color, bg = "#hex")`.

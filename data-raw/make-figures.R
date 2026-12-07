@@ -15,7 +15,7 @@ staff_plot <- function(mode = c("default", "standard", "accessible")) {
     geom_point() +
     scale_y_continuous(labels = pct, limits = c(0, NA)) +
     labs(
-      title = "Instructional staff by employment type",
+      title = "The Number of Part Time and Non-Tenure Track Faculty Has Increased",
       x = "Year",
       y = "Percent of staff",
       color = "Employment type"
@@ -54,8 +54,14 @@ for (m in c("default", "standard", "accessible")) {
 # ---- Figures for the "Getting started" article ----
 dir.create("vignettes/figures", recursive = TRUE, showWarnings = FALSE)
 save_fig <- function(name, p, w = 9, h = 5) {
-  ggsave(file.path("vignettes/figures", name), p,
-         width = w, height = h, dpi = 150, bg = "white")
+  ggsave(
+    file.path("vignettes/figures", name),
+    p,
+    width = w,
+    height = h,
+    dpi = 150,
+    bg = "white"
+  )
 }
 
 staff_2020 <- subset(instructional_staff, year == 2020)
@@ -63,28 +69,42 @@ staff_2020 <- subset(instructional_staff, year == 2020)
 bar_standard <- ggplot(staff_2020, aes(faculty_type, percent)) +
   geom_col() +
   scale_x_discrete(labels = scales::label_wrap(12)) +
-  labs(title = "Instructional staff in 2020",
-       x = "Employment type", y = "Percent of staff") +
+  labs(
+    title = "Part Time Staff Leads in 2020",
+    x = "Employment type",
+    y = "Percent of staff"
+  ) +
   theme_cornell()
 save_fig("started-bar-standard.png", bar_standard)
 
-lines_standard <- ggplot(instructional_staff,
-                         aes(year, percent, color = faculty_type)) +
+lines_standard <- ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type)
+) +
   geom_line() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff", color = "Employment type") +
+  labs(
+    title = "The Number of Part Time and Non-Tenure Track Faculty Has Increased",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type"
+  ) +
   scale_color_cornell("brand") +
   theme_cornell()
 save_fig("started-lines-standard.png", lines_standard)
 
-lines_accessible <- ggplot(instructional_staff,
-                           aes(year, percent, color = faculty_type,
-                               shape = faculty_type)) +
+lines_accessible <- ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
-  labs(title = "Instructional staff by employment type",
-       x = "Year", y = "Percent of staff",
-       color = "Employment type", shape = "Employment type") +
+  labs(
+    title = "The Number of Part Time and Non-Tenure Track Faculty Has Increased",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type",
+    shape = "Employment type"
+  ) +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 save_fig("started-lines-accessible.png", lines_accessible, w = 10, h = 5.5)
@@ -100,16 +120,24 @@ contrast_fig <- ggplot(cc, aes(ratio, reorder(name, ratio), fill = hex)) +
   geom_vline(xintercept = 3, linetype = "dashed") +
   geom_vline(xintercept = 4.5, linetype = "dotted") +
   scale_fill_identity() +
-  labs(title = "Contrast of Cornell colors against white",
-       x = "Contrast ratio", y = NULL,
-       caption = "Dashed line: 3:1, the minimum for chart marks. Dotted line: 4.5:1, the minimum for normal text.") +
+  labs(
+    title = "Contrast of Cornell colors against white",
+    x = "Contrast ratio",
+    y = NULL,
+    caption = "Dashed line: 3:1, the minimum for chart marks. Dotted line: 4.5:1, the minimum for normal text."
+  ) +
   theme_cornell()
 save_fig("access-contrast.png", contrast_fig, w = 9, h = 5.5)
 
 # Simulated color vision: render the preview onto a PNG device.
 save_cvd <- function(name, p, type, w = 10, h = 5.5) {
-  png(file.path("vignettes/figures", name),
-      width = w, height = h, units = "in", res = 100)
+  png(
+    file.path("vignettes/figures", name),
+    width = w,
+    height = h,
+    units = "in",
+    res = 100
+  )
   preview_cvd(p, type, width = w, height = h)
   invisible(dev.off())
 }
@@ -125,14 +153,20 @@ draft <- ggplot(instructional_staff, aes(year, percent, color = faculty_type)) +
   labs(x = "Year", y = "Percent of staff", color = "Employment type")
 save_fig("worked-draft.png", draft, w = 10, h = 5)
 
-final <- ggplot(instructional_staff,
-                aes(year, percent, color = faculty_type, shape = faculty_type)) +
+final <- ggplot(
+  instructional_staff,
+  aes(year, percent, color = faculty_type, shape = faculty_type)
+) +
   geom_line() +
   geom_point() +
-  labs(title = "Part-time and non-tenure-track staff grew\nas tenured staff shrank",
-       x = "Year", y = "Percent of staff",
-       color = "Employment type", shape = "Employment type",
-       caption = "Percent of instructional staff in each employment type. Years are not evenly spaced.") +
+  labs(
+    title = "Part-time and non-tenure-track staff grew\nas tenured staff shrank",
+    x = "Year",
+    y = "Percent of staff",
+    color = "Employment type",
+    shape = "Employment type",
+    caption = "Percent of instructional staff in each employment type. Years are not evenly spaced."
+  ) +
   scale_color_cornell("accessible") +
   theme_cornell_accessible()
 save_fig("worked-final.png", final, w = 10, h = 6)

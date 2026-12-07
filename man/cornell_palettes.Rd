@@ -17,7 +17,7 @@ A named character vector of hex colors.
 that Cornell labels graphic-only. \code{"accessible"} uses only colors with at
 least 3:1 contrast against white, ordered so they stay distinguishable
 under red-green color vision deficiency and in grayscale. It has five
-colors; pair it with shape or linetype redundancy.
+colors; used it with point shape for double encoding.
 }
 \details{
 \code{"brand"} has six colors from Cornell's published web palette, led by carnelian. Some of them, such as the lighter orange and green, have less than 3:1 contrast against white, which can make chart marks hard to see.

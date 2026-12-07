@@ -1,4 +1,4 @@
-# A worked example
+# A Worked Example
 
 This article takes one chart from raw numbers to a finished figure that
 is on brand, readable with color blindness or low vision, and described
@@ -178,7 +178,6 @@ of gray and each has its own point shape, so the groups can still be
 told apart.
 
 Some lines are still similar in shade, but the shapes now separate them.
-This is what “color is never the only cue” means.
 
 ## Step 7: describe it in words
 
@@ -237,7 +236,7 @@ show(alt)
 Read the result before you use it. It gives the chart type and title,
 the axes, what each color and shape stands for, the trend and key values
 for each group, and the takeaway. If a sentence doesn’t sound right,
-edit the text. It is your description.
+edit the text.
 
 ## Step 8: put it together
 

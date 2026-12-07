@@ -4,7 +4,7 @@
 #' that Cornell labels graphic-only. `"accessible"` uses only colors with at
 #' least 3:1 contrast against white, ordered so they stay distinguishable
 #' under red-green color vision deficiency and in grayscale. It has five
-#' colors; pair it with shape or linetype redundancy.
+#' colors; used it with point shape for double encoding.
 #'
 #' @param name `"brand"` or `"accessible"`.
 #' @return A named character vector of hex colors.

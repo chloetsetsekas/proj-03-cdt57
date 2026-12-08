@@ -223,6 +223,11 @@ ui <- fluidPage(
             placeholder = "percent of instructional staff"
           ),
           textInput(
+            "group_noun",
+            "What the groups are (optional)",
+            placeholder = "employment types"
+          ),
+          textInput(
             "takeaway",
             "Main takeaway (optional)",
             width = "100%",
@@ -390,7 +395,7 @@ server <- function(input, output, session) {
       generate_alt_text(
         plot_for(mode),
         subject = nz(input$subject),
-        group_noun = "employment types",
+        group_noun = if (is.null(nz(input$group_noun))) "employment types" else input$group_noun,
         takeaway = nz(input$takeaway)
       ),
       error = function(e) "Chart description unavailable for this selection."

@@ -282,7 +282,7 @@ ui <- fluidPage(
                     ),
                     tags$li(
                       tags$b("Alt text tab: "),
-                      "read the description written for the current chart, and add your own takeaway."
+                      "read the description written for the current chart, and add your own subject, group noun, and takeaway."
                     ),
                     tags$li(
                       "Hover over a chart and click the expand icon in its corner to view it full screen."
